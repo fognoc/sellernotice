@@ -1,0 +1,119 @@
+# Brazil: e-commerce information under Decree 7.962/2013.
+code = "br"
+name = "Brazil"
+scope = "Decreto 7.962/2013 (e-commerce), Art. 2, 4, 5"
+status = "primary source opened; wording confirmed from a summary, not word for word"
+checked = "2026-12-05"
+languages = ["pt-br", "pt"]
+link_words = ["Termos", "Termos de uso", "Política de privacidade", "Trocas e devoluções", "Contato", "Fale conosco", "Privacy", "Terms"]
+notes = [
+  "The 7-day withdrawal period comes from the Consumer Code Art. 49, which was not retrieved in the research.",
+]
+
+[[items]]
+id = "name_cnpj"
+label = "Business name and CNPJ (or CPF for individuals)"
+basis = "Decreto 7.962/2013 Art. 2, I"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online sellers. Individuals show their CPF."
+confidence = "high"
+[items.detect]
+keywords = ["CNPJ", "CPF", "Razão social", "Nome empresarial"]
+pattern = '\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b|\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b'
+validate = "cnpj_cpf"
+
+[[items]]
+id = "address"
+label = "Physical address"
+basis = "Decreto 7.962/2013 Art. 2, II"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online sellers."
+confidence = "high"
+[items.detect]
+keywords = ["Endereço", "CEP", "Sede", "Address"]
+pattern = '(?<![\d.-])\d{5}-\d{3}(?![\d-])'
+
+[[items]]
+id = "contact"
+label = "Electronic address and contact details"
+basis = "Decreto 7.962/2013 Art. 2, II"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online sellers."
+confidence = "high"
+[items.detect]
+keywords = ["E-mail", "Email", "Contato", "Fale conosco", "Atendimento"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "features_risks"
+label = "Main features of the product and risks to health and security"
+basis = "Decreto 7.962/2013 Art. 2, III"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online offers."
+confidence = "low"
+[items.detect]
+keywords = ["Características", "Especificações", "Riscos", "Descrição do produto"]
+
+[[items]]
+id = "extra_costs"
+label = "Additional costs (shipping, insurance) itemised"
+basis = "Decreto 7.962/2013 Art. 2, IV"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online offers."
+confidence = "medium"
+[items.detect]
+keywords = ["Frete", "Seguro", "Despesas adicionais", "Taxa de entrega"]
+
+[[items]]
+id = "payment_delivery"
+label = "Payment methods, availability and delivery time"
+basis = "Decreto 7.962/2013 Art. 2, V"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online offers."
+confidence = "medium"
+[items.detect]
+keywords = ["Formas de pagamento", "Pagamento", "Prazo de entrega", "Entrega", "Disponibilidade"]
+
+[[items]]
+id = "restrictions"
+label = "Restrictions on the offer"
+basis = "Decreto 7.962/2013 Art. 2, VI"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "Only when the offer has restrictions."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Restrições", "Limitações", "Limite por cliente"]
+
+[[items]]
+id = "withdrawal"
+label = "How to use the right of withdrawal (arrependimento)"
+basis = "Decreto 7.962/2013 Art. 5"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online sales to consumers."
+confidence = "medium"
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past.
+keywords = ["Direito de arrependimento", "Direito de desistência", "Prazo de arrependimento", "Prazo de desistência", "Política de trocas e devoluções", "Right of withdrawal"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["pt", "en"]
+
+[[items]]
+id = "service_channel"
+label = "Customer service channel (SAC) and contract summary"
+basis = "Decreto 7.962/2013 Art. 4"
+source_url = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+source_status = "primary"
+applies = "All online sellers. Art. 4 also covers order confirmation, error correction and keeping the contract; those happen in the order flow and are not checked here."
+confidence = "low"
+[items.detect]
+keywords = ["SAC", "Serviço de Atendimento", "Atendimento ao consumidor", "Resumo do contrato"]

@@ -1,0 +1,199 @@
+# European Union: rules shared by member states (directives; each country has its own act).
+code = "eu"
+name = "European Union (shared rules)"
+scope = "E-Commerce Directive 2000/31/EC Art. 5(1) and Consumer Rights Directive 2011/83/EU Art. 6, 9, 11a"
+status = "primary source opened; wording confirmed from a summary, not word for word"
+checked = "2026-12-05"
+languages = ["en", "fr", "it", "es", "nl", "pl"]
+link_words = ["Legal notice", "Imprint", "Impressum", "Mentions légales", "Note legali", "Aviso legal", "Terms", "Privacy", "Withdrawal", "Returns"]
+notes = [
+  "Directives are carried into each member state's own act. Check the act of the country you sell from and to.",
+  "Many contract items (Art. 6(1)(l)-(t)) apply only to some sales; they are grouped here.",
+]
+
+[[items]]
+id = "trader_name"
+label = "Trader name (identity)"
+basis = "Directive 2000/31/EC Art. 5(1)(a); 2011/83/EU Art. 6(1)(b)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+source_status = "primary"
+applies = "All service providers and traders selling at a distance."
+confidence = "medium"
+[items.detect]
+keywords = ["Company name", "Trader", "Operator", "Provided by", "Owned by", "Seller", "Raison sociale", "Ragione sociale", "Razón social"]
+
+[[items]]
+id = "address"
+label = "Geographic address"
+basis = "Directive 2000/31/EC Art. 5(1)(b); 2011/83/EU Art. 6(1)(c)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+source_status = "primary"
+applies = "All service providers and traders selling at a distance."
+confidence = "medium"
+[items.detect]
+keywords = ["Address", "Registered office", "Adresse", "Indirizzo", "Dirección", "Adres", "Siège"]
+# A postcode with a place name, and a street word on the same or next line.
+pattern = '\b\d{4,5}(\s?[A-Z]{2})?\s+[A-ZÀ-Ý][a-zà-ÿ]+'
+near = '(?i)\b(rue|avenue|boulevard|via|viale|piazza|corso|calle|avenida|plaza|paseo|straat|laan|plein|ulica|street|road)\b|[a-zäöüß](straße|strasse|str\.|weg|platz|gasse|allee)\b'
+standalone = true
+
+[[items]]
+id = "email"
+label = "Email address"
+basis = "Directive 2000/31/EC Art. 5(1)(c); 2011/83/EU Art. 6(1)(c)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+source_status = "primary"
+applies = "All service providers and traders selling at a distance."
+confidence = "high"
+[items.detect]
+keywords = ["Email", "E-mail", "Mail", "Contact", "Courriel"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "phone"
+label = "Telephone number"
+basis = "Directive 2011/83/EU Art. 6(1)(c)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "Traders selling to consumers at a distance."
+confidence = "high"
+[items.detect]
+keywords = ["Phone", "Telephone", "Tel", "Téléphone", "Telefono", "Teléfono", "Telefon"]
+# International form (+ and country code), or a national number starting with 0 and at least 8 digits.
+pattern = '(?<![\w+/-])(\+\d{2,3}[\s/-]?(\(0\)\s?)?\d{1,4}([\s/-]?\d{2,8}){1,4}|0\d{2,5}[\s/-]?\d{3,9}([\s/-]?\d{2,6})?)(?![\d/-])'
+
+[[items]]
+id = "register"
+label = "Trade register and registration number"
+basis = "Directive 2000/31/EC Art. 5(1)(d)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+source_status = "primary"
+applies = "Only if you are entered in a trade or similar public register."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Trade register", "Commercial register", "Registration number", "Company number", "Registre du commerce", "RCS", "Registro delle imprese", "Registro mercantil", "KvK"]
+
+[[items]]
+id = "supervisory_authority"
+label = "Supervisory authority"
+basis = "Directive 2000/31/EC Art. 5(1)(e)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+source_status = "primary"
+applies = "Only for activities that need authorisation."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Supervisory authority", "Competent authority", "Autorité de contrôle"]
+
+[[items]]
+id = "profession"
+label = "Regulated profession: body, title, rules"
+basis = "Directive 2000/31/EC Art. 5(1)(f)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+source_status = "primary"
+applies = "Only for regulated professions."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Professional body", "Professional title", "Professional rules", "Chamber"]
+
+[[items]]
+id = "total_price"
+label = "Total price including taxes, and delivery costs"
+basis = "Directive 2011/83/EU Art. 6(1)(e)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "All distance sales to consumers. For subscriptions, the total per billing period."
+confidence = "high"
+[items.detect]
+keywords = ["Price", "Total", "Preis", "Prix", "Prezzo", "Precio", "Prijs", "Cena", "incl. VAT", "TTC"]
+pattern = '(€|EUR)\s?\d[\d.,]*|\d[\d.,]*\s?(€|EUR)'
+# A shipping or delivery line is not the price.
+not_after = ["shipping", "delivery", "versand", "frais de port", "livraison", "spedizion", "envío", "verzend"]
+# Words that say shipping is included or free are part of the price line, not a shipping line.
+not_after_ok = ["incl. shipping", "including shipping", "free shipping", "free delivery", "shipping included", "inkl. versand", "inklusive versand", "versandkostenfrei", "kostenloser versand", "livraison gratuite", "livraison incluse", "envío gratis", "envío incluido", "spedizione gratuita", "gratis verzending"]
+
+[[items]]
+id = "payment_delivery"
+label = "Payment, delivery and performance arrangements"
+basis = "Directive 2011/83/EU Art. 6(1)(g)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "All distance sales to consumers."
+confidence = "medium"
+[items.detect]
+keywords = ["Payment", "Delivery", "Shipping", "Paiement", "Livraison", "Pagamento", "Consegna", "Pago", "Envío"]
+
+[[items]]
+id = "complaints"
+label = "Complaint handling policy"
+basis = "Directive 2011/83/EU Art. 6(1)(g)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "Where the trader has a complaint handling policy."
+confidence = "medium"
+[items.detect]
+keywords = ["Complaint", "Complaints", "Réclamation", "Reclamo", "Reclamación", "Klacht"]
+
+[[items]]
+id = "withdrawal"
+label = "Right of withdrawal: 14-day period and how to use it"
+basis = "Directive 2011/83/EU Art. 6(1)(h), Art. 9"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "Distance sales to consumers. For goods the period runs from receipt; for digital content and services, from the contract. If there is no right of withdrawal, say so (Art. 6(1)(k))."
+confidence = "medium"
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past. A period such as "14 days" is shown in --full.
+keywords = ["Right of withdrawal", "Withdrawal period", "Right to withdraw", "Withdraw from this contract", "Widerrufsrecht", "Widerrufsbelehrung", "Widerrufsfrist", "Droit de rétractation", "Délai de rétractation", "Diritto di recesso", "Derecho de desistimiento", "Herroepingsrecht", "Prawo odstąpienia"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["en", "de", "fr", "es", "it", "nl", "pt"]
+
+[[items]]
+id = "withdrawal_form"
+label = "Model withdrawal form"
+basis = "Directive 2011/83/EU Art. 6(1)(h), Annex I(B)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "Where a right of withdrawal exists."
+confidence = "medium"
+[items.detect]
+keywords = ["Model withdrawal form", "Withdrawal form", "Formulaire de rétractation", "Modulo di recesso", "Formulario de desistimiento"]
+
+[[items]]
+id = "return_costs"
+label = "Who pays for returning the goods"
+basis = "Directive 2011/83/EU Art. 6(1)(i)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "Where the consumer bears the cost of returning goods."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Return costs", "Cost of returning", "Return shipping", "Frais de retour", "Spese di restituzione", "Gastos de devolución"]
+
+[[items]]
+id = "withdrawal_button"
+label = "Withdrawal function (button or link) on the site"
+basis = "Directive 2011/83/EU Art. 11a, added by Directive (EU) 2023/2673; applies from 2026-06-19"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "secondary"
+applies = "Contracts concluded through an online interface. The amending text was not retrieved; this item rests on law firm summaries. The URL is the directive being amended."
+confidence = "medium"
+[items.detect]
+keywords = ["Withdraw from contract", "Withdraw from the contract", "Withdrawal function", "Cancel contract", "Cancel the contract", "Se rétracter", "Recedere dal contratto"]
+in_links = true
+
+[[items]]
+id = "contract_terms"
+label = "Contract duration, termination, minimum term, deposits"
+basis = "Directive 2011/83/EU Art. 6(1)(l)-(t)"
+source_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+source_status = "primary"
+applies = "Only for contracts with a duration, renewal, minimum term or deposit; also the reminder about conformity of goods, after-sales service, digital content functionality and ADR where relevant."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Duration of the contract", "Minimum duration", "Terminate", "Termination", "Durée du contrat", "Résiliation", "Durata del contratto"]

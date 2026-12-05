@@ -1,0 +1,85 @@
+# United States (California): not an operator notice. Checks for a privacy policy and auto-renewal notices.
+code = "us-ca"
+name = "United States (California), privacy policy and auto-renewal only"
+scope = "Not an operator notice: privacy policy (CalOPPA, Bus. & Prof. Code 22575) and auto-renewal terms (Bus. & Prof. Code 17602)"
+status = "draft: from reprints or secondary sources"
+checked = "2026-12-05"
+languages = ["en-us"]
+link_words = ["Privacy", "Privacy Policy", "Terms", "Cancel", "Manage subscription"]
+notes = [
+  "No federal rule requiring every site to show the operator's name and address was found; this was not confirmed either way.",
+  "The federal Click-to-Cancel rule (16 CFR 425) was set aside by a court in 2025 (secondary sources) and is not checked here.",
+  "Code text was read from a reprint on california.public.law; the official site refused automated access.",
+]
+
+[[items]]
+id = "privacy_policy"
+label = "Privacy policy, posted conspicuously"
+basis = "Cal. Bus. & Prof. Code 22575 (CalOPPA)"
+source_url = "https://california.public.law/codes/business_and_professions_code_section_22575"
+source_status = "reprint"
+applies = "Commercial sites that collect personal information from California residents."
+confidence = "medium"
+[items.detect]
+keywords = ["Privacy Policy", "Privacy Notice"]
+in_links = true
+
+[[items]]
+id = "privacy_effective_date"
+label = "Privacy policy effective date"
+basis = "Cal. Bus. & Prof. Code 22575"
+source_url = "https://california.public.law/codes/business_and_professions_code_section_22575"
+source_status = "reprint"
+applies = "Part of the policy content. Usually on the policy page itself, so it may need --follow."
+confidence = "medium"
+[items.detect]
+keywords = ["Effective date", "Effective as of", "Last updated", "Last revised"]
+pattern = '\b(19|20)\d{2}\b'
+
+[[items]]
+id = "privacy_dnt"
+label = "How the site responds to Do Not Track signals"
+basis = "Cal. Bus. & Prof. Code 22575"
+source_url = "https://california.public.law/codes/business_and_professions_code_section_22575"
+source_status = "reprint"
+applies = "Part of the policy content. Usually on the policy page itself, so it may need --follow."
+confidence = "medium"
+[items.detect]
+keywords = ["Do Not Track", "DNT"]
+
+[[items]]
+id = "auto_renewal_terms"
+label = "Auto-renewal terms shown clearly before purchase"
+basis = "Cal. Bus. & Prof. Code 17602 (amended by AB 2863 for contracts from 2025-07-01)"
+source_url = "https://california.public.law/codes/business_and_professions_code_section_17602"
+source_status = "reprint"
+applies = "Only for subscriptions, automatic renewals, or free trials that turn into paid plans. The amendment details come from secondary sources."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Automatically renew", "Automatically renews", "Auto-renew", "Auto-renewal", "Automatic renewal", "Renews automatically", "Recurring"]
+
+[[items]]
+id = "online_cancellation"
+label = "How to cancel online"
+basis = "Cal. Bus. & Prof. Code 17602"
+source_url = "https://california.public.law/codes/business_and_professions_code_section_17602"
+source_status = "secondary"
+applies = "Only for subscriptions or automatic renewals. The research checked the code through a reprint plus law firm summaries of the AB 2863 changes."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Cancel online", "Cancel anytime", "Cancel at any time", "Cancel your subscription", "Cancel subscription", "Manage subscription"]
+in_links = true
+sentence = true
+# Only wording about cancelling a subscription or automatic renewal (not returns or order cancellation),
+# so the shared English list in _phrases.toml is not used here.
+sentence_patterns = [
+  '\bcancel\s+(anytime|any\s+time|your\s+subscription|your\s+membership|your\s+plan|auto-?renew(al)?)\b',
+  '\bhow\s+to\s+cancel\b',
+  '\bcancel\s+online\b',
+  '\bcancellation\s+of\s+(your\s+)?(subscription|membership)\b',
+  '\bmanage\s+(your\s+)?subscription\b',
+  '\bturn\s+off\s+auto-?renew(al)?\b',
+  '\bstop\s+(your\s+)?(subscription|recurring)\b',
+]

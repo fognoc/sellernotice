@@ -1,0 +1,132 @@
+# South Korea: Act on Consumer Protection in Electronic Commerce.
+code = "kr"
+name = "South Korea"
+scope = "Act on Consumer Protection in Electronic Commerce, Art. 10, 12, 13 (Act No. 21312, amended 2026-01-20)"
+status = "draft: from reprints or secondary sources"
+checked = "2026-12-05"
+languages = ["ko"]
+link_words = ["이용약관", "개인정보처리방침", "개인정보", "사업자정보", "사업자 정보", "Terms", "Privacy"]
+notes = [
+  "The article text was read from a Korean Wikisource reprint. The official site (law.go.kr, linked per item) could not be retrieved; the link is its top page.",
+  "Not included: details in the Enforcement Decree, Rules and notices, and the 7-day withdrawal period. Not confirmed in the research.",
+]
+
+[[items]]
+id = "name_representative"
+label = "Business name and representative"
+basis = "Art. 10(1), Art. 13(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Cyber mall operators and mail-order sellers."
+confidence = "medium"
+[items.detect]
+keywords = ["상호", "대표자", "대표", "회사명", "상호명"]
+
+[[items]]
+id = "address"
+label = "Business address"
+basis = "Art. 10(1), Art. 13(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Cyber mall operators and mail-order sellers."
+confidence = "medium"
+[items.detect]
+keywords = ["주소", "사업장 소재지", "사업장소재지", "소재지"]
+pattern = '[가-힣]+(시|도)\s?[가-힣]+(구|군|시)'
+
+[[items]]
+id = "phone"
+label = "Telephone number"
+basis = "Art. 10(1), Art. 13(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Cyber mall operators and mail-order sellers."
+confidence = "high"
+[items.detect]
+keywords = ["전화번호", "전화", "고객센터", "대표번호", "Tel"]
+pattern = '(?<![\d-])(0\d{1,2}-\d{3,4}-\d{4}|1[5-9]\d{2}-\d{4})(?![\d-])'
+
+[[items]]
+id = "email"
+label = "Email address"
+basis = "Art. 10(1), Art. 13(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Cyber mall operators and mail-order sellers."
+confidence = "high"
+[items.detect]
+keywords = ["이메일", "전자우편", "E-mail", "Email"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "business_reg_no"
+label = "Business registration number"
+basis = "Art. 10(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Cyber mall operators."
+confidence = "high"
+[items.detect]
+keywords = ["사업자등록번호", "사업자 등록번호", "사업자번호"]
+pattern = '\b\d{3}-\d{2}-\d{5}\b'
+
+[[items]]
+id = "mail_order_report"
+label = "Mail-order business report number and the office that took it"
+basis = "Art. 12, Art. 13(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Mail-order sellers. Sellers below a size threshold set by the Fair Trade Commission are exempt from reporting (threshold not confirmed). The number format was not confirmed, so only the label is looked for."
+confidence = "medium"
+[items.detect]
+keywords = ["통신판매업 신고번호", "통신판매업신고번호", "통신판매업 신고", "통신판매신고번호"]
+
+[[items]]
+id = "terms"
+label = "Terms of use"
+basis = "Art. 10(1)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Cyber mall operators."
+confidence = "medium"
+[items.detect]
+keywords = ["이용약관", "약관"]
+in_links = true
+
+[[items]]
+id = "price_payment_delivery"
+label = "Price, payment and delivery terms"
+basis = "Art. 13(2)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Mail-order sellers, before the order."
+confidence = "medium"
+[items.detect]
+keywords = ["가격", "판매가", "결제", "결제방법", "배송", "배송기간"]
+
+[[items]]
+id = "withdrawal_refund"
+label = "Order withdrawal, returns, refunds and complaints"
+basis = "Art. 13(2)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Mail-order sellers, before the order."
+confidence = "medium"
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past.
+keywords = ["청약철회", "청약 철회", "반품 및 환불", "교환 및 반품", "교환/반품", "반품/환불", "환불 규정", "반품 규정", "소비자피해보상", "분쟁처리"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["ko", "en"]
+
+[[items]]
+id = "recurring_payment"
+label = "Consent and cancellation terms for recurring payments"
+basis = "Art. 13(6)"
+source_url = "https://www.law.go.kr/"
+source_status = "reprint"
+applies = "Only for recurring payments that increase in price or move from free to paid."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["정기결제", "정기 결제", "자동결제", "유료 전환", "구독"]

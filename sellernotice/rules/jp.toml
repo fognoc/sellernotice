@@ -1,0 +1,237 @@
+# Japan: mail-order sales notice.
+code = "jp"
+name = "Japan"
+scope = "Act on Specified Commercial Transactions, Art. 11 (mail order) and its Ordinance, Art. 23 and 25"
+status = "checked against the primary text"
+checked = "2026-12-05"
+languages = ["ja"]
+link_words = ["特定商取引法", "特定商取引に関する法律", "特商法", "通信販売に関する表記", "Commercial Disclosure", "Terms", "Privacy", "プライバシー", "利用規約"]
+notes = [
+  "Items may be left out when the page says they are provided on request (Ordinance Art. 25), with limits; see each item.",
+  "Individuals: the Consumer Affairs Agency stated (2021-10-06) that the seller's name is essential. This tool treats the name as required.",
+  "Not included: the final confirmation screen (Art. 12-6). Its text was not confirmed in the research.",
+  "A disclosure-on-request statement is looked for right after the address or phone label. Its meaning is not read, so it is reported with medium confidence.",
+]
+
+# A statement near the address or phone label saying they are disclosed without delay on request.
+# All patterns in "all" must appear in one sentence after the words in "exclude" are removed.
+# Sentences that contain a word in "skip_sentences_with" (refunds, returns, cancellation) do not count.
+[[on_request_statement]]
+all = ['請求', '(開示|提供|お知らせ)', '遅滞なく']
+exclude = ["請求書", "ご請求額", "請求額", "請求金額", "請求先", "請求日", "請求明細"]
+skip_sentences_with = ["返金", "返品", "解約", "キャンセル"]
+
+[[on_request_statement]]
+all = ['request', '(disclose|provide)', 'without delay']
+skip_sentences_with = ["refund", "return", "cancel"]
+
+[[items]]
+id = "price"
+label = "Selling price (and shipping, if charged separately)"
+basis = "Act Art. 11 item 1"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"
+source_status = "primary"
+applies = "All mail-order ads. Some of it may be left out if the ad says it is provided on request (Ordinance Art. 25)."
+confidence = "high"
+[items.detect]
+keywords = ["販売価格", "価格", "商品代金", "料金", "代金", "Price"]
+pattern = '(¥|￥)\s?\d[\d,]*|\d[\d,]*\s?円'
+# A shipping or fee line is not the price.
+not_after = ["送料", "配送料", "手数料", "postage", "shipping"]
+# Words that say shipping is included or free are part of the price line, not a shipping line.
+not_after_ok = ["送料込み", "送料込", "送料無料", "送料当社負担", "税込", "incl. shipping", "free shipping", "shipping included"]
+
+[[items]]
+id = "payment"
+label = "Payment timing and method"
+basis = "Act Art. 11 item 2"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"
+source_status = "primary"
+applies = "All mail-order ads. If payment comes before delivery, the payment timing cannot be left out (Ordinance Art. 25(2))."
+confidence = "medium"
+[items.detect]
+keywords = ["支払方法", "支払い方法", "お支払い方法", "お支払方法", "支払時期", "支払い時期", "お支払い時期", "決済方法", "Payment"]
+
+[[items]]
+id = "delivery"
+label = "Delivery or service start timing"
+basis = "Act Art. 11 item 3"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"
+source_status = "primary"
+applies = "All mail-order ads. Cannot be left out if the goods are not sent without delay after the order."
+confidence = "medium"
+[items.detect]
+keywords = ["引渡時期", "引き渡し時期", "引渡し時期", "お届け時期", "発送時期", "提供時期", "お届け", "配送", "Delivery"]
+
+[[items]]
+id = "returns"
+label = "Cancellation and returns"
+basis = "Act Art. 11 item 5"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"
+source_status = "secondary"
+applies = "All mail-order ads. If no special terms are shown, returns within 8 days of receipt are allowed (Consumer Affairs Agency Q&A Q12). The article was read in the primary text; the 8-day rule comes from the Q&A and secondary sources."
+confidence = "medium"
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past.
+keywords = ["返品について", "返品・交換", "返品・返金", "返品・キャンセル", "返品特約", "返品条件", "返品の条件", "返品の可否", "返品に関する", "申込みの撤回", "契約の解除", "キャンセルについて", "Returns policy", "Refund policy"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["ja", "en"]
+
+[[items]]
+id = "seller_name"
+label = "Seller name (registered name or trade name)"
+basis = "Act Art. 11 item 6; Ordinance Art. 23 item 1"
+source_url = "https://www.no-trouble.caa.go.jp/qa/advertising.html"
+source_status = "unconfirmed"
+applies = "All sellers. Individuals: the family-register name or trade name; a shop or site name alone is not enough (Q&A Q16). The exact Q&A wording on whether an individual's name may be left out was not confirmed. The tool cannot tell which kind of name is written."
+confidence = "medium"
+[items.detect]
+keywords = ["販売業者", "事業者名", "事業者の名称", "販売事業者", "氏名", "名称", "商号", "運営者", "会社名", "Seller", "Company name"]
+
+[[items]]
+id = "address"
+label = "Address"
+basis = "Act Art. 11 item 6; Ordinance Art. 23 item 1"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "All sellers. May be left out if the page says it is disclosed without delay on request and you can actually do so (Q&A Q15, Q17). A P.O. box is not an address (Q19)."
+confidence = "high"
+[items.detect]
+keywords = ["住所", "所在地", "事業者の住所", "本社", "Address"]
+pattern = '〒\s?\d{3}[-‐]\d{4}|(?<![\d-])\d{3}[-‐]\d{4}(?![\d-])|[一-龥]{2,3}[都道府県][一-龥ぁ-んァ-ヶ]{1,8}[市区町村郡]'
+on_request = true
+
+[[items]]
+id = "phone"
+label = "Phone number"
+basis = "Act Art. 11 item 6; Ordinance Art. 23 item 1"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "All sellers. May be left out if the page says it is disclosed without delay on request and you can actually do so (Q&A Q15, Q17)."
+confidence = "high"
+[items.detect]
+keywords = ["電話番号", "電話", "TEL", "Phone"]
+pattern = '(?<![\d-])(0\d{1,4}-\d{1,4}-\d{3,4}|0\d{1,4}\(\d{1,4}\)\d{3,4}|0\d{9,10}|\+81[\s-]?\d{1,4}[\s-]\d{1,4}[\s-]\d{3,4})(?![\d-])'
+on_request = true
+
+[[items]]
+id = "representative"
+label = "Name of the representative or person in charge"
+basis = "Ordinance Art. 23 item 2"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Corporations advertising online."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["代表者", "運営責任者", "責任者", "代表取締役", "Representative"]
+
+[[items]]
+id = "extra_costs"
+label = "Costs other than the price and shipping"
+basis = "Ordinance Art. 23 item 4"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "When the buyer pays anything beyond the price and shipping (fees and so on)."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["商品代金以外", "必要料金", "手数料", "追加料金", "Additional fees"]
+
+[[items]]
+id = "email"
+label = "Email address"
+basis = "Ordinance Art. 23 item 10"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only for mail-order ads sent by email."
+confidence = "high"
+conditional = true
+[items.detect]
+keywords = ["メールアドレス", "メール", "Eメール", "E-mail", "Email"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "subscription"
+label = "Terms of a recurring contract (amount, period)"
+basis = "Ordinance Art. 23 item 7"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only for subscriptions or repeat-delivery contracts."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["定期購入", "定期コース", "継続契約", "自動更新", "Subscription"]
+
+[[items]]
+id = "software_env"
+label = "System requirements (software or downloads)"
+basis = "Ordinance Art. 23 item 6"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only when selling software or digital content."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["動作環境", "推奨環境", "対応OS", "System requirements"]
+
+[[items]]
+id = "defect_terms"
+label = "Terms for goods that do not match the contract"
+basis = "Ordinance Art. 23 item 5"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only when you have such terms."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["契約不適合", "不良品", "瑕疵", "初期不良"]
+
+[[items]]
+id = "order_period"
+label = "Order period"
+basis = "Act Art. 11 item 4"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"
+source_status = "primary"
+applies = "Only when the offer has a time limit."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["申込期間", "申込みの期間", "申し込み期間", "販売期間"]
+
+[[items]]
+id = "special_conditions"
+label = "Special sales conditions (quantity limits and so on)"
+basis = "Ordinance Art. 23 item 8"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only when you have such conditions."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["販売数量", "数量制限", "購入制限", "お一人様", "販売条件"]
+
+[[items]]
+id = "foreign_office"
+label = "Office in Japan (foreign sellers)"
+basis = "Ordinance Art. 23 item 3"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only for foreign corporations and similar sellers."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["国内事務所", "国内の事務所", "日本国内の連絡先", "日本支社"]
+
+[[items]]
+id = "document_fee"
+label = "Fee for sending the details on paper"
+basis = "Ordinance Art. 23 item 9"
+source_url = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+source_status = "primary"
+applies = "Only when items are left out and provided on request, and that has a cost."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["書面の請求", "書面請求", "請求に係る費用", "書面の送付"]

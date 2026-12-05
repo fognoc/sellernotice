@@ -1,0 +1,201 @@
+# United Kingdom: e-commerce and consumer contract information.
+code = "uk"
+name = "United Kingdom"
+scope = "Electronic Commerce (EC Directive) Regulations 2002 reg. 6 and Consumer Contracts Regulations 2013 Schedule 2"
+status = "primary source opened; wording confirmed from a summary, not word for word"
+checked = "2026-12-05"
+languages = ["en-gb"]
+link_words = ["Legal notice", "Terms", "Terms and conditions", "Privacy", "Returns", "Contact", "About us"]
+notes = [
+  "Not included: subscription rules under the DMCC Act. Not confirmed in the research.",
+]
+
+[[items]]
+id = "name"
+label = "Name of the service provider"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(a)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "All information society service providers."
+confidence = "medium"
+[items.detect]
+keywords = ["Company name", "Trading name", "Trading as", "Operated by", "Owned by", "Seller", "Ltd", "Limited"]
+
+[[items]]
+id = "address"
+label = "Geographic address"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(b)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "All information society service providers."
+confidence = "high"
+[items.detect]
+keywords = ["Address", "Registered office", "Registered address", "Head office"]
+pattern = '\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b'
+
+[[items]]
+id = "email"
+label = "Email address"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(c)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "All information society service providers."
+confidence = "high"
+[items.detect]
+keywords = ["Email", "E-mail", "Contact", "Mail"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "register"
+label = "Trade register and registration number"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(d)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "Only if you are entered in a trade or similar register."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Company number", "Company registration number", "Registered in England", "Registered in Scotland", "Companies House", "Registration number"]
+pattern = '\b([A-Z]{2}\d{6}|\d{8})\b'
+
+[[items]]
+id = "supervisory_authority"
+label = "Supervisory authority"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(e)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "Only for activities under an authorisation scheme."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Authorised and regulated by", "Regulated by", "Supervisory authority"]
+
+[[items]]
+id = "profession"
+label = "Regulated profession: body, title, rules"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(f)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "Only for regulated professions."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Professional body", "Professional title", "Professional rules", "Member of the"]
+
+[[items]]
+id = "vat_number"
+label = "VAT number"
+basis = "Electronic Commerce Regulations 2002 reg. 6(1)(g)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "Only for activities subject to VAT."
+confidence = "high"
+conditional = true
+[items.detect]
+keywords = ["VAT number", "VAT No", "VAT registration", "VAT reg"]
+pattern = '\bGB\s?\d{3}\s?\d{4}\s?\d{2}\b'
+
+[[items]]
+id = "price_basis"
+label = "Prices say whether tax and delivery are included"
+basis = "Electronic Commerce Regulations 2002 reg. 6(2)"
+source_url = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+source_status = "primary"
+applies = "Where prices are shown."
+confidence = "medium"
+[items.detect]
+keywords = ["inc VAT", "inc. VAT", "incl. VAT", "including VAT", "inclusive of VAT", "excluding VAT", "ex VAT", "exc VAT", "delivery included", "plus delivery", "free delivery"]
+
+[[items]]
+id = "total_price"
+label = "Total price and delivery charges"
+basis = "Consumer Contracts Regulations 2013 Sch. 2"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+source_status = "primary"
+applies = "Distance contracts with consumers."
+confidence = "high"
+[items.detect]
+keywords = ["Price", "Total"]
+pattern = '£\s?\d[\d,.]*|\d[\d,.]*\s?GBP'
+# A postage or delivery line is not the price.
+not_after = ["postage", "shipping", "delivery", "p&p"]
+# Words that say shipping is included or free are part of the price line, not a shipping line.
+not_after_ok = ["incl. shipping", "including shipping", "incl. delivery", "including delivery", "incl. postage", "including postage", "free shipping", "free delivery", "free postage", "shipping included", "delivery included", "postage included"]
+
+[[items]]
+id = "payment_delivery"
+label = "Payment and delivery arrangements"
+basis = "Consumer Contracts Regulations 2013 Sch. 2"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+source_status = "primary"
+applies = "Distance contracts with consumers."
+confidence = "medium"
+[items.detect]
+keywords = ["Payment", "Delivery", "Shipping", "Dispatch"]
+
+[[items]]
+id = "complaints"
+label = "Complaint handling policy"
+basis = "Consumer Contracts Regulations 2013 Sch. 2"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+source_status = "primary"
+applies = "Where the trader has one."
+confidence = "medium"
+[items.detect]
+keywords = ["Complaint", "Complaints"]
+
+[[items]]
+id = "cancellation"
+label = "Cancellation rights: conditions and how to cancel"
+basis = "Consumer Contracts Regulations 2013 Sch. 2"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+source_status = "primary"
+applies = "Distance contracts with consumers. If there is no right to cancel, say so."
+confidence = "medium"
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past.
+keywords = ["Right to cancel", "Cancellation rights", "Cancellation period", "Cancel this contract", "Cooling-off period"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["en"]
+
+[[items]]
+id = "cancellation_period"
+label = "14-day cancellation period"
+basis = "Consumer Contracts Regulations 2013 (around reg. 29)"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134"
+source_status = "unconfirmed"
+applies = "Distance contracts with consumers. The regulation itself was not retrieved; only Schedule 2 was checked."
+confidence = "medium"
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past. The period, if in that sentence, is shown in --full.
+keywords = ["Right to cancel", "Cancellation period", "Cancel this contract", "Cooling-off period"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["en"]
+# Mentioned only when the same sentence also has a 14-day period.
+need = '\b(14|fourteen)\s*(calendar\s+)?days?\b'
+
+[[items]]
+id = "return_costs"
+label = "Who pays for returning the goods"
+basis = "Consumer Contracts Regulations 2013 Sch. 2"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+source_status = "primary"
+applies = "Where the consumer bears the cost of returning goods."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Return costs", "Cost of returning", "Return postage", "Return shipping"]
+
+[[items]]
+id = "subscription_terms"
+label = "Contract duration and how to end a subscription"
+basis = "Consumer Contracts Regulations 2013 Sch. 2"
+source_url = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+source_status = "primary"
+applies = "Only for contracts with a duration or automatic renewal."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Subscription", "Renews", "Minimum term", "Terminate", "Duration of the contract"]

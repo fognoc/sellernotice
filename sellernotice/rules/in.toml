@@ -1,0 +1,130 @@
+# India: Consumer Protection (E-Commerce) Rules, 2020.
+code = "in"
+name = "India"
+scope = "Consumer Protection (E-Commerce) Rules, 2020, Rules 4, 6, 7"
+status = "draft: from reprints or secondary sources"
+checked = "2026-12-05"
+languages = ["en-in", "hi"]
+link_words = ["Grievance", "Grievance Redressal", "Terms", "Privacy", "Contact", "Return Policy", "Refund Policy"]
+notes = [
+  "The rules were read from a copy of the Gazette on taxguru.in. The official site (linked per item) could not be reached; the link is its top page.",
+  "Rule 2: individuals acting privately, not as a regular or organised business, are out of scope. Reports of draft amendments were not confirmed.",
+  "Rules 6 and 7 split duties between marketplace sellers and inventory sellers (those selling their own stock).",
+]
+
+[[items]]
+id = "entity_name"
+label = "Name of the e-commerce entity and website name"
+basis = "Rule 4(2)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "E-commerce entities, including those that run their own site."
+confidence = "medium"
+[items.detect]
+keywords = ["Registered name", "Company name", "Entity name", "Operated by", "Owned by", "Pvt. Ltd", "Private Limited"]
+
+[[items]]
+id = "address"
+label = "Address of headquarters and branches"
+basis = "Rule 4(2)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "E-commerce entities."
+confidence = "high"
+[items.detect]
+keywords = ["Address", "Registered office", "Head office", "Headquarters", "Branch"]
+# A 6-digit PIN code after "PIN" or a dash, or at the end of a line.
+pattern = '(?i:pin(\s?code)?)[\s:.-]*\d{3}\s?\d{3}(?!\d)|[-–]\s?\d{3}\s?\d{3}(?!\d)|(?<!\d)\d{6}(?=\s*,?\s*(India)?\.?\s*(\n|$))'
+
+[[items]]
+id = "email"
+label = "Customer care email"
+basis = "Rule 4(2)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "E-commerce entities."
+confidence = "high"
+[items.detect]
+keywords = ["Customer care", "Email", "E-mail", "Contact"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "phone"
+label = "Customer care phone"
+basis = "Rule 4(2)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "E-commerce entities."
+confidence = "high"
+[items.detect]
+keywords = ["Customer care", "Phone", "Helpline", "Tel", "Call"]
+pattern = '(?<![\d+])(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)|(?<!\d)1800[\s-]?\d{3}[\s-]?\d{4}(?!\d)'
+
+[[items]]
+id = "grievance_officer"
+label = "Grievance officer: name, contact, designation"
+basis = "Rule 4(4), 4(5)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "E-commerce entities. Complaints are acknowledged within 48 hours and resolved within one month."
+confidence = "medium"
+[items.detect]
+keywords = ["Grievance Officer", "Grievance Redressal Officer", "Nodal Officer"]
+
+[[items]]
+id = "total_price"
+label = "Total price with breakdown"
+basis = "Rule 6(5), 7(1)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "Marketplace sellers (shown by the marketplace) and inventory sellers on their own site."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Price", "Total", "MRP", "Inclusive of all taxes"]
+pattern = '(₹|Rs\.?|INR)\s?\d[\d,]*'
+# A shipping or delivery line is not the price.
+not_after = ["shipping", "delivery"]
+# Words that say shipping is included or free are part of the price line, not a shipping line.
+not_after_ok = ["incl. shipping", "including shipping", "incl. delivery", "including delivery", "free shipping", "free delivery", "shipping included", "delivery included"]
+
+[[items]]
+id = "returns_refund"
+label = "Return, refund, exchange, delivery and warranty terms"
+basis = "Rule 6(5), 7(1)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "Marketplace sellers and inventory sellers."
+confidence = "medium"
+conditional = true
+[items.detect]
+# Fixed phrases only, in a sentence that is not about the past.
+keywords = ["Return policy", "Returns policy", "Refund policy", "Exchange policy", "Cancellation policy", "Return and refund", "Returns and refunds", "Warranty policy", "Shipping policy"]
+sentence = true
+# Plain wording: the shared lists for these languages in _phrases.toml.
+phrase_languages = ["en"]
+
+[[items]]
+id = "origin"
+label = "Country of origin and importer"
+basis = "Rule 6(5), 7(1)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "Marketplace sellers and inventory sellers, for goods where it applies."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Country of origin", "Made in", "Imported by", "Importer"]
+
+[[items]]
+id = "gstin"
+label = "GSTIN and PAN of the seller"
+basis = "Rule 6(4)(d)"
+source_url = "https://consumeraffairs.nic.in/"
+source_status = "reprint"
+applies = "Marketplace sellers, where they have one."
+confidence = "high"
+conditional = true
+[items.detect]
+keywords = ["GSTIN", "GST No", "GST Number", "GST Registration", "PAN"]
+pattern = '\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b'

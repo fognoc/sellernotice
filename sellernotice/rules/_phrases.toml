@@ -1,0 +1,104 @@
+# Plain wording for withdrawal, returns and cancellation, one list per language.
+# A rule item lists the languages it reads with phrase_languages = [...] in its [items.detect] table;
+# every country that uses a language uses the same list. Matches are counted only in a sentence that is
+# not about the past and is not about consent, cookies, cash and the like (see detect.py).
+# "N days" may come before the verb ("14 days to cancel") or after it ("cancel within 14 days").
+
+en = [
+  '\b(can|may|could)\s+cancel\s+(your\s+|the\s+|this\s+|an\s+|any\s+)?(order|contract|purchase|subscription|booking)s?\b',
+  '\bcancel\b[^.!?\n]{0,60}\bwithin\s+\d+\s*(days?|weeks?|hours?)\b',
+  '(?<!in )(?<!tax )\breturns?\b(?!\s+to\b)[^.!?\n]{0,60}\bwithin\s+\d+\s*(days?|weeks?)\b',
+  '(?<!tax )(?<!vat )\brefunds?\b[^.!?\n]{0,60}\bwithin\s+\d+',
+  '\bno returns\b',
+  '\b(returns?|refunds?)\s+(policy|are accepted|accepted|are not accepted)\b',
+  '\b(sales|orders|purchases|items|products|tickets|downloads)\s+(are\s+)?(final|non-refundable)\b',
+  '\bnon-refundable\s+(items?|products?|orders?|purchases?|downloads?)\b',
+  '\bwithdraw(al)?\s+from\s+(the|this|your)\s+(contract|order|purchase|agreement)\b',
+  '\bright\s+to\s+withdraw\b',
+  '\bsend\s+(it|them|the\s+\w+|your\s+\w+|items?|products?)\s+back\b[^.!?\n]{0,40}\bwithin\s+\d+',
+  '\bchanged?\s+your\s+mind\b[^.!?\n]{0,80}\b(return|refund|cancel|send)',
+  '\b\d+\s*(days?|weeks?)\b[^.!?\n]{0,40}?\bto\s+(cancel|return(?!\s+to\b)|withdraw\s+from|send\s+\w+\s+back)\b',
+]
+
+de = [
+  '\bvertrag\w*\b[^.!?\n]{0,80}\bwiderrufen\b',
+  '\bwiderrufen\b[^.!?\n]{0,40}\bvertrag',
+  '\brückgaberecht\b',
+  '\brückgabe\b[^.!?\n]{0,60}\b\d+\s+tagen?\b',
+  '\brücksendung(en)?\b[^.!?\n]{0,60}\b(\d+\s+tagen?|kostenlos|kostenfrei)\b',
+  '\b(rückgabe|umtausch)\b[^.!?\n]{0,30}\bausgeschlossen\b',
+  '\b\d+\s*tagen?\b[^.!?\n]{0,40}?\bum\b[^.!?\n]{0,40}?\b(widerrufen|zurückzusenden|zurückzugeben|zurückzuschicken)\b',
+  '\b(widerrufen|zurücksenden|zurückgeben|zurückschicken)\b[^.!?\n]{0,60}?\binnerhalb\b[^.!?\n]{0,20}?\b\d+\s*tagen?\b',
+  '\b(innerhalb|binnen)\b[^.!?\n]{0,40}?\b\d+\s*tagen\b[^.!?\n]{0,60}?\b(widerrufen|zurücksenden|zurückgeben|zurückschicken)\b',
+]
+
+fr = [
+  '\brétract(er|ation)\b[^.!?\n]{0,60}\b\d+\s+jours\b',
+  '\bretour(ner)?\s+(du|de\s+la|des|votre|vos|le|les)\s+(produits?|commandes?|articles?)\b',
+  '\bretours?\s+(gratuits?|acceptés?|possibles?)\b',
+  '\bpolitique\s+de\s+retours?\b',
+  '\baucun\s+retour\b',
+  '\bretours?\b[^.!?\n]{0,20}\b(non\s+acceptés?|ne\s+sont\s+pas\s+acceptés)',
+  '\b\d+\s*jours?\b[^.!?\n]{0,40}?\bpour\b[^.!?\n]{0,40}?\b(rétracter|retourner|renvoyer)\b',
+  '\b(rétracter|retourner|renvoyer|retournez|renvoyez)\b[^.!?\n]{0,60}?\b(dans|sous)\b[^.!?\n]{0,20}?\b\d+\s*jours?\b',
+]
+
+# "desistir" counts only with a purchase word in the same sentence (not "desistir de fumar").
+es = [
+  '\b(derecho|plazo)\s+de\s+desistimiento\b',
+  '\bdesistimiento\b[^.!?\n]{0,60}\b\d+\s+días\b',
+  '\bdevoluci(ón|ones)\b[^.!?\n]{0,60}\b\d+\s+días\b',
+  '\bpolítica\s+de\s+devoluci(ón|ones)\b',
+  '\bno\s+(se\s+)?(aceptan|admiten|aceptamos|admitimos)\s+devoluciones\b',
+  '\b\d+\s*días\b[^.!?\n]{0,40}?\bpara\b[^.!?\n]{0,40}?\b(desistir(?=[^.!?\n]*\b(compra|pedido|contrato|producto)\b)|devolver|devoluci(ón|ones))\b',
+  '\b(desistir(?=[^.!?\n]*\b(compra|pedido|contrato|producto)\b)|devolver)\b[^.!?\n]{0,60}?\b(plazo\s+de|dentro\s+de|en)\b[^.!?\n]{0,20}?\b\d+\s*días\b',
+]
+
+it = [
+  '\brecesso\b[^.!?\n]{0,60}\b\d+\s+giorni\b',
+  '\brecedere\s+dal\s+contratto\b',
+  '\bpolitica\s+(di|dei)\s+res[oi]\b',
+  '\bnon\s+(si\s+)?(accettano|accettiamo)\s+(resi|restituzioni)\b',
+  '\b\d+\s*giorni\b[^.!?\n]{0,40}?\bper\b[^.!?\n]{0,40}?\b(recedere|restituire)\b',
+  '\b(recedere|restituire)\b[^.!?\n]{0,60}?\bentro\b[^.!?\n]{0,20}?\b\d+\s*giorni\b',
+]
+
+nl = [
+  '\bherroep(en|ing)\b[^.!?\n]{0,60}\b\d+\s+dagen\b',
+  '\bretour(beleid|recht)\b',
+  '\b(retourneren|annuleren|retour)\b[^.!?\n]{0,20}\bniet\s+mogelijk\b',
+  '\b\d+\s+dagen\b[^.!?\n]{0,60}\b(herroepen|retourneren|annuleren|terugsturen|terug\s+te\s+sturen)\b',
+  '\b(retourneren|annuleren|terugsturen|herroepen)\b[^.!?\n]{0,60}?\bbinnen\b[^.!?\n]{0,20}?\b\d+\s*dagen\b',
+]
+
+pt = [
+  '\bdesistir\s+da\s+(compra|contratação|assinatura)\b',
+  '\bdesistir\b(?=[^.!?\n]*\b(compra|pedido|contrato|produto)\b)[^.!?\n]{0,60}\b\d+\s+dias\b',
+  '\b\d+\s+dias\b[^.!?\n]{0,40}\bpara\b[^.!?\n]{0,20}\b(desistir(?=[^.!?\n]*\b(compra|pedido|contrato|produto)\b)|devolver|devolu(ção|ções))\b',
+  '\bdevolu(ção|ções)\b[^.!?\n]{0,60}\b\d+\s+dias\b',
+  '\bdevolver\b[^.!?\n]{0,60}\b\d+\s+dias\b',
+  '\bpolítica\s+de\s+(trocas\s+e\s+)?devolu(ção|ções)\b',
+  '\bnão\s+(aceitamos|são\s+aceitas)\s+(trocas\s+(ou|e)\s+)?devoluções\b',
+]
+
+# Including saying that returns are not accepted (that also states whether returns are possible).
+ja = [
+  '返品を承',
+  '返品[^。\n]{0,30}以内',
+  '以内[^。\n]{0,30}返品',
+  '返品不可',
+  '返品(は|を)?お受け(できません|いたしかねます)',
+  '返品(は)?(できません|いたしかねます|致しかねます)',
+  'キャンセル(?!待ち)[^。\n]{0,30}(可能|不可|できません|承)',
+  '返金[^。\n]{0,30}(可能|不可|いたします|いたしかねます)',
+]
+
+ko = [
+  '교환\s?(및|/)\s?반품',
+  '반품\s?(및|/)\s?(환불|교환)',
+  '(반품|환불|교환)\s?(가능|불가)',
+  '(환불|반품)\s?(정책|안내|규정)',
+  '청약\s?철회',
+  '\d+\s?일\s?이내[^.\n]{0,40}(환불|반품|교환)',
+  '(환불|반품|교환)[^.\n]{0,30}\d+\s?일\s?이내',
+]

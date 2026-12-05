@@ -1,0 +1,114 @@
+# Germany: provider identification (Impressum).
+code = "de"
+name = "Germany"
+scope = "Digital Services Act (DDG) Section 5, provider identification (Impressum)"
+status = "primary source opened; wording confirmed from a summary, not word for word"
+checked = "2026-12-05"
+languages = ["de"]
+link_words = ["Impressum", "Anbieterkennzeichnung", "Imprint", "Datenschutz", "AGB", "Widerruf", "Privacy", "Terms"]
+notes = [
+  "Applies to providers of digital services offered as a business, usually for payment. The details must be easy to find, directly reachable and always available.",
+  "DDG Section 5 replaced TMG Section 5 on 2024-05-14 (secondary sources). A line that still cites 'TMG' is out of date.",
+  "Not included: price display (PAngV), consumer dispute notice (VSBG Section 36), the former EU ODR link. Not confirmed in the research.",
+]
+
+[[items]]
+id = "name_address"
+label = "Name and postal address"
+basis = "DDG Section 5(1) no. 1"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "All providers in scope. Purely private, non-business sites are out of scope. No exception for leaving out an individual's address was found in the research."
+confidence = "high"
+[items.detect]
+keywords = ["Anschrift", "Adresse", "Postanschrift", "Sitz", "Angaben gemäß", "Anbieter", "Address"]
+# A street name with a house number, and a 5-digit postcode with a place name on the same or next line.
+pattern = '\b[A-ZÄÖÜ][a-zäöüß-]*(straße|strasse|str\.|weg|platz|allee|gasse|ring|damm|ufer|markt|chaussee)\s*\d+\s?[a-z]?\b'
+near = '\b\d{5}\s+[A-ZÄÖÜ][a-zäöüß]+'
+standalone = true
+
+[[items]]
+id = "representative"
+label = "Company form and authorised representative (companies)"
+basis = "DDG Section 5(1) no. 1"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "Companies and other incorporated bodies: their company form, authorised representative, and capital details where they apply."
+confidence = "medium"
+conditional = true
+[items.detect]
+keywords = ["Vertreten durch", "Vertretungsberechtigt", "Geschäftsführer", "Geschäftsführung", "Vorstand", "Inhaber", "Represented by", "Managing director"]
+
+[[items]]
+id = "email"
+label = "Email address (fast electronic contact)"
+basis = "DDG Section 5(1) no. 2"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "All providers in scope."
+confidence = "high"
+[items.detect]
+keywords = ["E-Mail", "Email", "Mail", "Kontakt"]
+pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[[items]]
+id = "register"
+label = "Commercial register and register number"
+basis = "DDG Section 5(1) no. 4"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "Only if you are entered in a register (commercial, partnership, cooperative or association register)."
+confidence = "high"
+conditional = true
+[items.detect]
+keywords = ["Handelsregister", "Registergericht", "Registernummer", "Amtsgericht", "Register", "Commercial register"]
+pattern = '\b(HRB|HRA|GnR|PR|VR)\s?\d{1,6}'
+
+[[items]]
+id = "vat_id"
+label = "VAT ID (USt-IdNr.) or business ID"
+basis = "DDG Section 5(1) no. 6"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "Only if you have one."
+confidence = "high"
+conditional = true
+[items.detect]
+keywords = ["USt-IdNr", "USt-ID", "Umsatzsteuer-Identifikationsnummer", "Umsatzsteuer-ID", "Wirtschafts-Identifikationsnummer", "VAT ID"]
+pattern = '\bDE\s?\d{9}\b'
+
+[[items]]
+id = "supervisory_authority"
+label = "Supervisory authority"
+basis = "DDG Section 5(1) no. 3"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "Only for activities that need official approval."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Aufsichtsbehörde", "zuständige Behörde", "Supervisory authority"]
+
+[[items]]
+id = "profession"
+label = "Regulated profession: chamber, title, professional rules"
+basis = "DDG Section 5(1) no. 5"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "Only for regulated professions."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Berufsbezeichnung", "Kammer", "berufsrechtliche Regelungen", "Berufsordnung"]
+
+[[items]]
+id = "liquidation"
+label = "Notice of winding-up or liquidation"
+basis = "DDG Section 5(1) no. 7"
+source_url = "https://www.gesetze-im-internet.de/ddg/__5.html"
+source_status = "primary"
+applies = "Only for a stock company or limited company in liquidation."
+confidence = "low"
+conditional = true
+[items.detect]
+keywords = ["Abwicklung", "Liquidation", "i.L.", "in Liquidation"]
