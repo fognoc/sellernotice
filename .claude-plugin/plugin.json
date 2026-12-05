@@ -2,7 +2,7 @@
   "name": "sellernotice",
   "description": "Checker that scans a sales page (URL or file) and reports, item by item, which required seller disclosures it shows: Japan tokushoho, German Impressum, EU/UK withdrawal notice and trader information, Brazil Decreto 7.962, and more. Reports presence only.",
   "author": { "name": "fognoc", "url": "https://github.com/fognoc" },
-  "homepage": "https://fognoc.github.io/sellernotice/",
+  "homepage": "https://sellernotice.fognoc.com/",
   "repository": "https://github.com/fognoc/sellernotice",
   "license": "MIT",
   "keywords": ["impressum", "tokushoho", "withdrawal-notice", "seller-disclosure", "checker", "ecommerce"]

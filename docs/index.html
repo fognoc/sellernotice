@@ -6,11 +6,11 @@
 <link rel="icon" href="data:,">
 <title>sellernotice: check a sales page for the seller disclosures each country asks for</title>
 <meta name="description" content="A free, open-source checker (MIT). It scans a sales page (URL or file) and reports, item by item, which seller disclosures the page shows: Japan tokushoho (特定商取引法に基づく表記), German Impressum, EU and UK withdrawal and trader information, Brazil Decreto 7.962, plus Korea, India and California. Not advice about the law.">
-<link rel="canonical" href="https://fognoc.github.io/sellernotice/">
-<link rel="alternate" hreflang="en" href="https://fognoc.github.io/sellernotice/">
-<link rel="alternate" hreflang="ja" href="https://fognoc.github.io/sellernotice/ja/">
-<link rel="alternate" hreflang="de" href="https://fognoc.github.io/sellernotice/de/">
-<link rel="alternate" hreflang="pt-BR" href="https://fognoc.github.io/sellernotice/pt-br/">
+<link rel="canonical" href="https://sellernotice.fognoc.com/">
+<link rel="alternate" hreflang="en" href="https://sellernotice.fognoc.com/">
+<link rel="alternate" hreflang="ja" href="https://sellernotice.fognoc.com/ja/">
+<link rel="alternate" hreflang="de" href="https://sellernotice.fognoc.com/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://sellernotice.fognoc.com/pt-br/">
 <style>
   :root {
     color-scheme: light dark;
@@ -57,6 +57,7 @@
   em, i { font-style: normal; }
   table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
   th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--fg); }
+  .buy { font-weight: 600; }
   footer { margin-top: 3rem; }
 </style>
 </head>
@@ -141,7 +142,7 @@ Confirm what applies to you with a professional in your country or the responsib
   <li>It does not decide whether an item applies to you. Items marked "(if it applies)" depend on how you sell.</li>
   <li>It does not check that what is written is correct, complete or up to date. It only reports whether the text appears.</li>
   <li>It does not see text drawn later by JavaScript, or text inside images.</li>
-  <li>It does not write notice text for you.</li>
+  <li>It does not write notice text for you. With a <code>--wording</code> file it only prints the sample wording from that file, for you to adapt.</li>
 </ul>
 
 <p>Confirm what applies to you with a professional in your country or with the responsible authority's own materials.</p>
@@ -155,6 +156,69 @@ Confirm what applies to you with a professional in your country or the responsib
   <li>No telemetry. Nothing else is sent anywhere.</li>
 </ul>
 
+<h2 id="wording-pack">Wording pack (paid, optional)</h2>
+
+<p>The free tool works fully without it. With <code>--wording FILE</code>, the tool prints example wording under each item that is not found or label only. Without it, the output is unchanged. The repository includes a free sample wording file, <code>examples/wording-sample.toml</code>, with three entries (one each for jp, de and eu).</p>
+
+<p>The wording pack is a longer wording file in the same format, with 79 entries as of 2026-12-05. It covers every item of the five rule sets that are not drafts:</p>
+
+<ul>
+  <li>jp: 17 entries, in Japanese</li>
+  <li>de: 8 entries, in German</li>
+  <li>eu: 30 entries, in English and German for each of the 15 items</li>
+  <li>uk: 15 entries, in English</li>
+  <li>br: 9 entries, in Portuguese</li>
+</ul>
+
+<p>Each entry has [bracketed] placeholders for the facts you fill in, a one-line note, and the source link from the rule file. The note says, for example, when the item applies, or that the research relied on a summary. kr, in and us-ca are not included, because their rule sets are drafts built from reprints or secondary sources.</p>
+
+<p>The wording is sample text for you to change to fit your own business. It is not advice about the law, and using it does not mean that a page meets any rule.</p>
+
+<h3>What it adds to the output</h3>
+
+<p>This example uses the free sample file, not the pack. Below is part of the output of <code>sellernotice check examples/de-incomplete.html --country de --wording examples/wording-sample.toml</code>, unchanged: one item and the wording printed under it. Entries from the pack appear in the same way.</p>
+
+<pre><code>  not found               medium  primary     Email address (fast electronic contact)
+      Example wording (adapt it; placeholders in [brackets]):
+        E-Mail: [E-Mail-Adresse]
+        Source: https://www.gesetze-im-internet.de/ddg/__5.html
+        Note: Wording requirement taken from a summary, not the law text. An email address is the contact the research names for fast electronic contact.</code></pre>
+
+<p>Please read this before you buy:</p>
+
+<ul>
+  <li>You do not need it. The free tool runs every check without it.</li>
+  <li>The entries are written from the public texts linked in the rule files. What you pay for is the time it took to write and check them.</li>
+  <li>There is one version, and it has no updates. You get the file as it is on the day you buy.</li>
+</ul>
+
+<p>Product:</p>
+
+<ul>
+  <li>sellernotice wording pack: 3 US dollars, one time. One file, <code>wording-full.toml</code>.</li>
+</ul>
+
+<p>In short: one-time payment, no account with us, no subscription, the source of the tool is public, refund within 14 days, and the file is plain text you can read before using it.</p>
+
+<p class="buy">
+  <a id="buy" href="#" data-pay-url="https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9" hidden>Buy the wording pack (3 USD)</a>
+  <span id="not-on-sale">Not on sale yet.</span>
+</p>
+
+<p>Payment is handled by Creem, the seller of record. Full refund on request within 14 days. See the <a href="terms.html">Terms of Service</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
+
+<h2 id="after-buying">After buying</h2>
+
+<p>Creem sends you a receipt email with a download link. The file is also in your Creem customer portal, linked from that email.</p>
+
+<p>Save the file, then run the check with the country codes you need, for example:</p>
+
+<pre><code>sellernotice check https://example.com/your-page --country jp --wording wording-full.toml</code></pre>
+
+<p>With uvx, put <code>uvx --from git+https://github.com/fognoc/sellernotice</code> in front, as in "Run it" above.</p>
+
+<p>If the file does not arrive or something is wrong, email <a href="mailto:hello@fognoc.com">hello@fognoc.com</a>.</p>
+
 <h2>Source and license</h2>
 
 <p>Source: <a href="https://github.com/fognoc/sellernotice">https://github.com/fognoc/sellernotice</a></p>
@@ -165,8 +229,20 @@ Confirm what applies to you with a professional in your country or the responsib
 
 <footer>
 <p>This page loads nothing from other sites and has no tracking.</p>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · Support: <a href="mailto:hello@fognoc.com">hello@fognoc.com</a></p>
 <p>Published by fognoc.</p>
 </footer>
 
+<script>
+  (function () {
+    var a = document.getElementById("buy");
+    var url = a.getAttribute("data-pay-url");
+    if (url) {
+      a.href = url;
+      a.hidden = false;
+      document.getElementById("not-on-sale").hidden = true;
+    }
+  })();
+</script>
 </body>
 </html>

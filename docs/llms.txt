@@ -28,10 +28,20 @@ What it does not do:
 
 Network: it fetches only the URL you give (and with --follow, up to 3 linked pages on the same host). No telemetry.
 
+Paid, optional wording pack (sold through Creem, the seller of record):
+
+- sellernotice wording pack: 3 USD, one time, no updates. One TOML file (wording-full.toml) for --wording with 79 entries as of 2026-12-05: jp 17 (Japanese), de 8 (German), eu 30 (English and German for each of 15 items), uk 15 (English), br 9 (Portuguese). Each entry has [bracketed] placeholders, a one-line note and the source link from the rule file. kr, in and us-ca are not included.
+- It is sample text to adapt, not advice about the law.
+- The free tool works fully without it. The free sample examples/wording-sample.toml has three entries.
+
 Links:
 
 - Repository: https://github.com/fognoc/sellernotice
-- Project page: https://fognoc.github.io/sellernotice/
-- Project page in Japanese: https://fognoc.github.io/sellernotice/ja/
-- Project page in German: https://fognoc.github.io/sellernotice/de/
-- Project page in Brazilian Portuguese: https://fognoc.github.io/sellernotice/pt-br/
+- Project page: https://sellernotice.fognoc.com/
+- Project page in Japanese: https://sellernotice.fognoc.com/ja/
+- Project page in German: https://sellernotice.fognoc.com/de/
+- Project page in Brazilian Portuguese: https://sellernotice.fognoc.com/pt-br/
+- Privacy Policy: https://sellernotice.fognoc.com/privacy.html
+- Terms of Service: https://sellernotice.fognoc.com/terms.html
+- Buy the wording pack (3 USD): https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9
+- Support: hello@fognoc.com

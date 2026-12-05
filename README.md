@@ -163,7 +163,8 @@ uk (15, English) and br (9, Portuguese), as of 2026-12-05. Each entry has [brack
 fact, the source link from the rule file, and a note where the research was based on a summary or could not
 confirm a point. The free tool works fully without it. It is sample text to adapt, not advice. kr, in and us-ca
 are not included, because their rule sets are drafts built from reprints or secondary sources.
-Not on sale yet.
+Price: 3 US dollars, one-time payment, sold through Creem (the seller of record), refund within 14 days:
+https://sellernotice.fognoc.com/#wording-pack
 
 ## Countries
 
@@ -274,11 +275,14 @@ with the source you checked (a link to the official text if possible) and the da
 | `skills/sellernotice/SKILL.md` | Instructions for AI coding tools |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest (the skill as a plugin) |
 | `.claude-plugin/marketplace.json` | Lets `/plugin install` find the plugin in this repository |
-| `docs/index.html` | Project page (https://fognoc.github.io/sellernotice/) |
+| `docs/index.html` | Project page (https://sellernotice.fognoc.com/) |
 | `docs/ja/index.html` | Japanese project page |
 | `docs/de/index.html` | German project page |
 | `docs/pt-br/index.html` | Brazilian Portuguese project page |
 | `docs/llms.txt` | Short plain-text summary of the project for AI assistants |
+| `docs/CNAME` | Custom domain of the project page (sellernotice.fognoc.com) for GitHub Pages |
+| `docs/terms.html` | Terms of Service for the paid wording pack |
+| `docs/privacy.html` | Privacy Policy for the tool, the project page and the wording pack |
 | `tests/test_rules.py` | Rule files are complete and well formed |
 | `tests/test_examples.py` | Expected states for the example pages |
 | `tests/test_inputs.py` | Broken inputs give the promised exit codes and no traceback |
