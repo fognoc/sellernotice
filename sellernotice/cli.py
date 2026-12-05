@@ -164,6 +164,7 @@ def build_report(page, rules, chosen_by, followed):
     for rule in rules:
         keys = ("code", "name", "scope", "status", "checked")
         record = {k: rule[k] for k in keys} | {"chosen_by": chosen_by, "rule_notes": rule.get("notes", [])}
+        record["sources"] = list(dict.fromkeys(item["source_url"] for item in rule["items"]))
         record["items"] = [item_record(r) for r in check_rule(rule, text, links)]
         countries.append(record)
     unread = [] if followed else notice_links(page, rules)
@@ -208,6 +209,7 @@ def country_lines(country, full):
         f"Country: {country['code']} - {country['name']}, {country['chosen_by']}",
         f"Rules: {country['scope']}",
         f"Rule status: {country['status']}, as of {country['checked']}",
+        f"Sources: {' '.join(country['sources'])}",
         "",
         f"  {'STATUS':<23} {'CONF':<7} {'SOURCE':<11} ITEM",
     ]

@@ -1,5 +1,12 @@
 # sellernotice
 
+sellernotice is a free, open-source (MIT) checker that scans a sales page (a URL or a file) and reports, item by
+item, which required seller disclosures the page shows: Japan 特定商取引法に基づく表記 (tokushoho), the German
+Impressum (DDG § 5), EU and UK withdrawal / cancellation notice and trader information, Brazil Decreto 7.962
+seller information (CNPJ/CPF, direito de arrependimento), plus South Korea, India and California.
+
+日本語: 販売ページ（URL またはファイル）を読み、特定商取引法に基づく表記など各国が求める売り手の表示項目が載っているかを、項目ごとに報告する無料のオープンソースの点検ツールです。
+
 > This tool checks whether certain words and number patterns appear in the text of a page. It is not advice about the law.
 > The item lists come from research dated 2026-12-05, and each rule set says how its sources were checked
 > (primary text, reprint, secondary source, or unconfirmed). Confirm what applies to you with a professional
@@ -57,6 +64,7 @@ Note: Germany's rule set here covers the Impressum only. For withdrawal and pre-
 Country: de - Germany, given with --country
 Rules: Digital Services Act (DDG) Section 5, provider identification (Impressum)
 Rule status: primary source opened; wording confirmed from a summary, not word for word, as of 2026-12-05
+Sources: https://www.gesetze-im-internet.de/ddg/__5.html
 
   STATUS                  CONF    SOURCE      ITEM
   found                   medium  primary     Name and postal address
@@ -114,6 +122,11 @@ The other columns:
 | kr | South Korea: Act on Consumer Protection in Electronic Commerce | 10 | draft: from reprints or secondary sources |
 | in | India: Consumer Protection (E-Commerce) Rules, 2020 | 9 | draft: from reprints or secondary sources |
 | us-ca | California: privacy policy (CalOPPA) and auto-renewal terms. Not an operator notice. | 5 | draft: from reprints or secondary sources |
+
+In the output, each country block names the rules, the rule status with its review date ("as of"), and a
+`Sources:` line with the links to the official texts behind its items. For kr and in the link is the
+official site's top page, and for us-ca it is a reprint, because the official text could not be retrieved.
+`--full` shows the source link for each item.
 
 For a seller in an EU member state, add `eu` to the country's own code (for example `--country de,eu`): the `de` set covers the Impressum only, and withdrawal and pre-contract information are in `eu`.
 
@@ -201,6 +214,8 @@ with the source you checked (a link to the official text if possible) and the da
 | `examples/jp-individual.html` | Made-up Japanese page of an individual seller who discloses address and phone on request |
 | `examples/de-incomplete.html` | Made-up German Impressum with two items left out |
 | `skills/sellernotice/SKILL.md` | Instructions for AI coding tools |
+| `docs/index.html` | Project page (https://fognoc.github.io/sellernotice/) |
+| `docs/llms.txt` | Short plain-text summary of the project for AI assistants |
 | `tests/test_rules.py` | Rule files are complete and well formed |
 | `tests/test_examples.py` | Expected states for the example pages |
 | `tests/test_inputs.py` | Broken inputs give the promised exit codes and no traceback |

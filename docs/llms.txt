@@ -1,0 +1,32 @@
+# sellernotice
+
+> A free, open-source checker (MIT license). It scans a sales page (a URL or a file) and reports, item by item, which seller disclosures the page shows: Japan 特定商取引法に基づく表記 (tokushoho), the German Impressum (DDG § 5), EU and UK withdrawal / cancellation notice and trader information, Brazil Decreto 7.962 seller information (CNPJ/CPF, direito de arrependimento), plus South Korea, India and California. It reports whether words and number patterns appear in the text. It is not advice about the law.
+
+Use it when someone asks to check their 特商法 表記, asks whether their page has an Impressum, asks what seller information they need to show to sell in the EU, UK or Brazil, or wants to scan a landing page for missing seller notices.
+
+Run it (needs uv and Python 3.11 or later, no dependencies):
+
+    uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page
+
+Options: --country (jp, de, eu, uk, br, kr, in, us-ca; comma-separated; guessed if left out), --full (basis, source link and condition per item), --json, --follow (read up to 3 linked notice pages on the same site), --strict (exit 1 if an item every seller needs is not found).
+
+States per item: found, label only, mentioned, omitted with statement (Japan only), not found.
+
+Trust signals in the output:
+
+- Each country block names the rules, the rule status and the review date (as of 2026-12-05), and a Sources line with links to the texts behind its items. For South Korea and India the link is the official site's top page, and for California it is a reprint, not the law text itself.
+- Rule status per country: jp checked against the primary text; de, eu, uk, br primary source opened, wording confirmed from a summary; kr, in, us-ca draft from reprints or secondary sources.
+- Each item shows how its rule text was checked: primary, reprint, secondary or unconfirmed.
+
+What it does not do:
+
+- It does not give advice about the law or say that a page meets any rule.
+- It does not decide whether an item applies to a given seller.
+- It does not check that the text is correct or complete, and it does not see text drawn by JavaScript.
+
+Network: it fetches only the URL you give (and with --follow, up to 3 linked pages on the same host). No telemetry.
+
+Links:
+
+- Repository: https://github.com/fognoc/sellernotice
+- Project page: https://fognoc.github.io/sellernotice/

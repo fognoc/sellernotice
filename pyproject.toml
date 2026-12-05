@@ -2,7 +2,7 @@
 [project]
 name = "sellernotice"
 version = "0.2.5"
-description = "Check a sales page for the seller notice items that each country asks online sellers to show."
+description = "Free open-source checker: scans a sales page (URL or file) and reports, item by item, which required seller disclosures it shows. Japan tokushoho (特定商取引法に基づく表記), German Impressum (DDG 5), EU/UK withdrawal and trader information, Brazil Decreto 7.962 (CNPJ/CPF), Korea, India, California. Reports presence only; not advice about the law."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

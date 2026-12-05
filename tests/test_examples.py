@@ -587,3 +587,24 @@ def test_full_output_shows_basis_and_source(capsys):
     assert "basis: Act Art. 11 item 1" in out
     assert "source: https://laws.e-gov.go.jp/" in out
     assert "applies:" in out
+
+
+@pytest.mark.parametrize("code, first_source", [
+    ("jp", "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"),
+    ("de", "https://www.gesetze-im-internet.de/ddg/__5.html"),
+    ("br", "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"),
+])
+def test_default_output_names_rule_date_and_sources(capsys, code, first_source):
+    assert main(["check", str(ROOT / "examples/de-incomplete.html"), "--country", code]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert any(line.startswith("Rule status: ") and line.endswith(", as of 2026-12-05") for line in lines)
+    sources = [line for line in lines if line.startswith("Sources: ")]
+    assert len(sources) == 1
+    assert sources[0].split()[1] == first_source
+
+
+def test_json_lists_sources_once_each(capsys):
+    report, _ = run_json(capsys, str(ROOT / "examples/de-incomplete.html"), "--country", "eu")
+    sources = report["countries"][0]["sources"]
+    assert sources == list(dict.fromkeys(sources))
+    assert "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031" in sources
