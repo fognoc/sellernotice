@@ -6,6 +6,7 @@ at most 5 times. The opener is built by hand with no ftp, file or data handlers.
 
 import http.client
 import re
+import ssl
 import time
 import urllib.request
 from urllib.error import HTTPError, URLError
@@ -23,6 +24,7 @@ CHUNK = 64 * 1024
 SCHEME_MESSAGE = "only http and https addresses or local files are read"
 SCHEME_SHAPE = re.compile(r"^([A-Za-z][A-Za-z0-9+.-]*):")
 DEFAULT_PORTS = {"http": 80, "https": 443}
+SSL_HINT = "hint: save the page from your browser and pass the file instead"
 
 
 class RedirectRefused(Exception):
@@ -175,7 +177,8 @@ def fetch_page(url, deadline=None, allow_www=False):
     except URLError as exc:
         if isinstance(exc.reason, TimeoutError):
             raise InputError(f"no answer from {host} within {TIMEOUT:g} seconds") from exc
-        raise InputError(f"could not connect to {host}: {exc.reason}") from exc
+        hint = f"\n{SSL_HINT}" if isinstance(exc.reason, ssl.SSLCertVerificationError) else ""
+        raise InputError(f"could not connect to {host}: {exc.reason}{hint}") from exc
     except TimeoutError as exc:
         raise InputError(f"no answer from {host} within {TIMEOUT:g} seconds") from exc
     except (http.client.HTTPException, OSError, ValueError) as exc:

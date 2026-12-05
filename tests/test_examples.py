@@ -560,7 +560,7 @@ def test_rule_status_wording(code, status):
 def test_version():
     from sellernotice import __version__
 
-    assert __version__ == "0.2.5"
+    assert __version__ == "0.3.0"
 
 
 def test_en_us_alone_does_not_pick_us_ca(capsys, tmp_path):

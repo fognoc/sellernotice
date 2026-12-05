@@ -38,4 +38,7 @@ uvx --from git+https://github.com/fognoc/sellernotice sellernotice check <URL or
 - Do not tell the user "you are all set" or "everything needed is there", even when every item was found.
 - Do not write notice text yourself and present it as enough. If the user asks for wording, say it is a draft
   and point them to a professional in their country or the responsible authority's own materials.
+- Since 0.3.0, `--wording FILE` prints sample wording to adapt under each item that is not found or label only
+  (try it with `examples/wording-sample.toml`). It is sample text, not advice. When you show an example,
+  always give its note and source with it, and do not present it as enough for the page.
 - Repeat the Important paragraph at the end of the output: this is a text check as of 2026-12-05, not advice about the law.

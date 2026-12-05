@@ -120,7 +120,7 @@ def test_fetch_ok_with_user_agent(server, capsys):
     assert code == 0
     status = {i["id"]: i["status"] for i in json.loads(out.out)["countries"][0]["items"]}
     assert status["address"] == "omitted with statement"
-    assert SEEN["a"] == [("/ok", "sellernotice/0.2")]
+    assert SEEN["a"] == [("/ok", "sellernotice/0.3")]
 
 
 def test_404(server, capsys):

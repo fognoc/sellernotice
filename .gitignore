@@ -11,3 +11,6 @@ uv.lock
 # Not part of the distribution.
 CLAUDE.md
 research/
+
+# Paid wording pack: not part of the repository.
+pack/

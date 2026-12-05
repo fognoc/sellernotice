@@ -1,0 +1,11 @@
+{
+  "name": "fognoc-sellernotice",
+  "owner": { "name": "fognoc", "url": "https://github.com/fognoc" },
+  "plugins": [
+    {
+      "name": "sellernotice",
+      "source": "./",
+      "description": "Scans a sales page for the seller disclosures each country requires and reports which are shown."
+    }
+  ]
+}

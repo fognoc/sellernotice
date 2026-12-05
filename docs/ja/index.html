@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>sellernotice: 特定商取引法に基づく表記のチェックツール（無料・海外向け販売の表示にも対応）</title>
+<meta name="description" content="無料のオープンソースの点検ツール（MIT）。販売ページ（URL またはファイル）を読み、特定商取引法に基づく表記の項目がページに載っているかを項目ごとに報告します。特商法の表記の抜けの確認に使えます。ドイツの Impressum、EU と英国の撤回の案内、ブラジルの Decreto 7.962 など、海外向け販売で求められる表示も調べます。法律上の助言ではありません。">
+<link rel="canonical" href="https://fognoc.github.io/sellernotice/ja/">
+<link rel="alternate" hreflang="en" href="https://fognoc.github.io/sellernotice/">
+<link rel="alternate" hreflang="ja" href="https://fognoc.github.io/sellernotice/ja/">
+<link rel="alternate" hreflang="de" href="https://fognoc.github.io/sellernotice/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://fognoc.github.io/sellernotice/pt-br/">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7;
+    --fg: #1d1c1a;
+    --accent: #8a3a10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --fg: #e7e4dd;
+      --accent: #e3a66c;
+    }
+  }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    max-width: 68ch;
+    font-family: "BIZ UDPGothic", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.2rem; line-height: 1.4; margin: 2.5rem 0 0.5rem; }
+  a { color: var(--accent); }
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Liberation Mono", monospace; }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  pre {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--fg);
+    border-bottom: 1px solid var(--fg);
+    margin: 1rem 0;
+  }
+  pre code { font-size: inherit; overflow-wrap: normal; white-space: pre; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.25rem 0; }
+  em, i { font-style: normal; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--fg); }
+  footer { margin-top: 3rem; }
+</style>
+</head>
+<body>
+
+<p><a href="../" hreflang="en" lang="en">English</a> · 日本語 · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></p>
+
+<h1>sellernotice</h1>
+
+<p>無料のオープンソースの点検ツールです。販売ページ（URL またはファイル）を読み、売り手の表示項目がページに載っているかを項目ごとに報告します。「特定商取引法に基づく表記」に抜けがないかの確認に使えます。海外向けに売る時に求められる表示も調べます。対象は、ドイツの Impressum（DDG 第 5 条）、EU と英国の撤回・解約の案内と事業者情報、ブラジルの Decreto 7.962 の売り手情報（CNPJ/CPF、direito de arrependimento）、韓国、インド、米国カリフォルニア州です。</p>
+
+<p>調べるのは、文中に言葉や数字の形が現れるかどうかです。法律上の助言ではありません。項目の一覧は 2026-12-05 時点の調査に基づきます。</p>
+
+<h2>使い方</h2>
+
+<pre><code>uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page</code></pre>
+
+<p><a href="https://docs.astral.sh/uv/">uv</a> と Python 3.11 以降が要ります。ほかに入れる部品はありません。<code>--country</code> を付けないと、ページから国を 1 つ推測し、推測したことを出力に書きます。国は <code>jp</code>、<code>de,eu</code>、<code>uk</code> のようなコードで指定します。<code>--full</code> を付けると項目ごとの根拠・出典リンク・条件が出ます。<code>--json</code> は JSON で出します。<code>--follow</code> を付けると、同じサイト内でリンクされている表示ページも 3 つまで読みます。<code>sellernotice countries</code> で国の一覧が出ます。</p>
+
+<h2>調べる項目</h2>
+
+<table>
+  <thead>
+    <tr><th>コード</th><th>規則</th><th>項目数</th><th>確認の状況（2026-12-05 時点）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>jp</td><td>日本: <a href="https://laws.e-gov.go.jp/document?lawid=351AC0000000057">特定商取引に関する法律</a> 第 11 条、<a href="https://laws.e-gov.go.jp/document?lawid=351M50000400089">同法施行規則</a> 第 23 条・第 25 条</td><td>17</td><td>一次資料（法令の原文）と照合済み</td></tr>
+    <tr><td>de</td><td>ドイツ: <a href="https://www.gesetze-im-internet.de/ddg/__5.html">DDG 第 5 条</a>（Impressum）</td><td>8</td><td>一次資料は開いた。文言は要約で確かめたもので、一字一句の照合ではない</td></tr>
+    <tr><td>eu</td><td>EU 共通: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031">指令 2000/31/EC</a> 第 5 条、<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083">指令 2011/83/EU</a> 第 6 条・第 9 条・第 11a 条</td><td>15</td><td>一次資料は開いた。文言は要約で確かめたもので、一字一句の照合ではない（撤回ボタンの項目は二次資料が根拠）</td></tr>
+    <tr><td>uk</td><td>英国: <a href="https://www.legislation.gov.uk/uksi/2002/2013/regulation/6">2002 年電子商取引規則</a> 第 6 条、<a href="https://www.legislation.gov.uk/uksi/2013/3134/schedule/2">2013 年消費者契約規則</a> 附則 2</td><td>15</td><td>一次資料は開いた。文言は要約で確かめたもので、一字一句の照合ではない（14 日の項目は未確認）</td></tr>
+    <tr><td>br</td><td>ブラジル: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm">Decreto 7.962/2013</a></td><td>9</td><td>一次資料は開いた。文言は要約で確かめたもので、一字一句の照合ではない</td></tr>
+    <tr><td>kr</td><td>韓国: 電子商取引等における消費者保護に関する法律</td><td>10</td><td>下書き: 転載や二次資料が元</td></tr>
+    <tr><td>in</td><td>インド: 消費者保護（電子商取引）規則 2020</td><td>9</td><td>下書き: 転載や二次資料が元</td></tr>
+    <tr><td>us-ca</td><td>米国カリフォルニア州: プライバシーポリシー（CalOPPA）と自動更新の条件。事業者の表示ではありません。</td><td>5</td><td>下書き: 転載や二次資料が元</td></tr>
+  </tbody>
+</table>
+
+<p>EU 加盟国の売り手は、その国のコードに <code>eu</code> を足してください。たとえば <code>--country de,eu</code> です。<code>de</code> の一覧は Impressum だけを扱います。</p>
+
+<p>どの項目にも、根拠と元の文書へのリンク、その文書をどう確かめたか（一次資料・転載・二次資料・未確認）が付いています。kr と in は公式の条文を取得できなかったので、リンク先は公式サイトのトップページです。us-ca のリンク先は転載です。</p>
+
+<h2>出力の例</h2>
+
+<p>リポジトリに、架空の個人販売者のページ <code>examples/jp-individual.html</code> が入っています。住所と電話番号は載せず、「ご請求があった場合には、遅滞なく開示いたします。」と書いてあります。下は <code>sellernotice check examples/jp-individual.html --country jp</code> の出力で、手を加えていません。ツールの出力は英語です。</p>
+
+<pre><code>Read: examples/jp-individual.html (file, 240 characters of text)
+Country: jp - Japan, given with --country
+Rules: Act on Specified Commercial Transactions, Art. 11 (mail order) and its Ordinance, Art. 23 and 25
+Rule status: checked against the primary text, as of 2026-12-05
+Sources: https://laws.e-gov.go.jp/document?lawid=351AC0000000057 https://www.no-trouble.caa.go.jp/qa/advertising.html https://laws.e-gov.go.jp/document?lawid=351M50000400089
+
+  STATUS                  CONF    SOURCE      ITEM
+  found                   high    primary     Selling price (and shipping, if charged separately)
+  mentioned               medium  primary     Payment timing and method
+  mentioned               medium  primary     Delivery or service start timing
+  mentioned               medium  secondary   Cancellation and returns
+  mentioned               medium  unconfirmed Seller name (registered name or trade name)
+  omitted with statement  medium  primary     Address
+  omitted with statement  medium  primary     Phone number
+  not found               medium  primary     Name of the representative or person in charge  (if it applies)
+  not found               medium  primary     Costs other than the price and shipping  (if it applies)
+  found                   high    primary     Email address  (if it applies)
+  not found               medium  primary     Terms of a recurring contract (amount, period)  (if it applies)
+  not found               low     primary     System requirements (software or downloads)  (if it applies)
+  not found               low     primary     Terms for goods that do not match the contract  (if it applies)
+  not found               low     primary     Order period  (if it applies)
+  not found               low     primary     Special sales conditions (quantity limits and so on)  (if it applies)
+  not found               low     primary     Office in Japan (foreign sellers)  (if it applies)
+  not found               low     primary     Fee for sending the details on paper  (if it applies)
+Summary: 2 found, 0 label only, 4 mentioned, 2 omitted with statement, 9 not found (9 of them only if they apply) (counts of text matches, not a statement about the law)
+&quot;label only&quot; = label found, value not recognized. &quot;mentioned&quot; = a heading or keyword was seen, but the text does not show whether the details are complete.
+CONF = how sure the text match is (high: matched by shape; low: guessed from headings). SOURCE = how the rule text was checked.
+(if it applies) = only some sellers need this item; see --full.
+For items marked not found or label only, check that your page states them in plain text.
+
+Links that may lead to a notice page (not read; for a URL, --follow reads up to 3 on the same site):
+  プライバシーポリシー -&gt; privacy.html
+
+Important: this checks whether words and patterns appear in the text. It is not advice about the law.
+The item lists come from research dated 2026-12-05; each rule set says how its sources were checked.
+Confirm what applies to you with a professional in your country or the responsible authority&#x27;s own materials.</code></pre>
+
+<p>主な状態の意味です。found は見つかった、mentioned は見出しや言葉はあるが中身が揃っているかは分からない、omitted with statement は省略する旨の記載がある、not found は見つからなかった、を表します。</p>
+
+<h2>しないこと</h2>
+
+<ul>
+  <li>法律上の助言はしません。ページがどの規則を満たしているかも言いません。</li>
+  <li>ある項目があなたに当てはまるかは判断しません。「(if it applies)」の付いた項目は、売り方によって要るかどうかが変わります。</li>
+  <li>書かれた内容が正しいか、揃っているか、最新かは確かめません。文が現れるかどうかだけを報告します。</li>
+  <li>JavaScript で後から描かれる文字や、画像の中の文字は読みません。</li>
+  <li>表示の文面は作りません。</li>
+</ul>
+
+<p>自分に何が当てはまるかは、国内の専門家か、所管する役所が出している資料で確かめてください。</p>
+
+<h2>通信するもの</h2>
+
+<ul>
+  <li>取りに行くのは指定された URL だけで、1 ページにつき GET を 1 回送ります。<code>--follow</code> を付けた時は、同じホスト・同じポートでリンクされている表示ページも 3 つまで読みます。</li>
+  <li>リダイレクト（転送）は同じホストの中だけたどります（<code>example.com</code> と <code>www.example.com</code> の間も含みます）。ほかのサイトへ転送されたら、そこで止まります。</li>
+  <li>読むのは <code>http://</code>、<code>https://</code> とローカルのファイルだけです。1 ページにつき 30 秒、5 MB までです。</li>
+  <li>利用状況の送信はしません。ほかには何も送りません。</li>
+</ul>
+
+<h2>ソースとライセンス</h2>
+
+<p>ソース: <a href="https://github.com/fognoc/sellernotice">https://github.com/fognoc/sellernotice</a></p>
+
+<p>項目が間違っている、古い、抜けている時は、<code>sellernotice/rules/</code> の規則ファイルにプルリクエストを送ってください。確かめた出典と日付を添えてください。</p>
+
+<p>ライセンス: MIT。リポジトリの <code>LICENSE</code> ファイルを見てください。</p>
+
+<footer>
+<p>このページはほかのサイトから何も読み込まず、利用状況の追跡もしません。</p>
+<p>公開: fognoc</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>sellernotice: verificar as informações obrigatórias de uma loja virtual (Decreto 7.962 e outros países)</title>
+<meta name="description" content="Uma ferramenta gratuita e de código aberto (MIT). Ela lê uma página de vendas (URL ou arquivo) e informa, item por item, quais informações do vendedor aparecem nela: Decreto 7.962 (CNPJ ou CPF no site, endereço, direito de arrependimento), Impressum alemão, UE, Reino Unido, Japão, Coreia do Sul, Índia e Califórnia. Não é aconselhamento jurídico.">
+<link rel="canonical" href="https://fognoc.github.io/sellernotice/pt-br/">
+<link rel="alternate" hreflang="en" href="https://fognoc.github.io/sellernotice/">
+<link rel="alternate" hreflang="ja" href="https://fognoc.github.io/sellernotice/ja/">
+<link rel="alternate" hreflang="de" href="https://fognoc.github.io/sellernotice/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://fognoc.github.io/sellernotice/pt-br/">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7;
+    --fg: #1d1c1a;
+    --accent: #8a3a10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --fg: #e7e4dd;
+      --accent: #e3a66c;
+    }
+  }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    max-width: 68ch;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.2rem; line-height: 1.4; margin: 2.5rem 0 0.5rem; }
+  a { color: var(--accent); }
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Liberation Mono", monospace; }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  pre {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--fg);
+    border-bottom: 1px solid var(--fg);
+    margin: 1rem 0;
+  }
+  pre code { font-size: inherit; overflow-wrap: normal; white-space: pre; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.25rem 0; }
+  em, i { font-style: normal; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--fg); }
+  footer { margin-top: 3rem; }
+</style>
+</head>
+<body>
+
+<p><a href="../" hreflang="en" lang="en">English</a> · <a href="../ja/" hreflang="ja" lang="ja">日本語</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · Português (Brasil)</p>
+
+<h1>sellernotice</h1>
+
+<p>Uma ferramenta gratuita e de código aberto. Ela lê uma página de vendas (uma URL ou um arquivo) e informa, item por item, quais informações do vendedor aparecem na página. Serve para verificar as informações obrigatórias de uma loja virtual segundo o Decreto 7.962/2013: por exemplo, se o CNPJ (ou o CPF) está no site, se há endereço físico e se a página explica como exercer o direito de arrependimento. Também cobre o 特定商取引法に基づく表記 do Japão, o Impressum alemão (DDG § 5), o aviso de desistência e as informações do fornecedor na UE e no Reino Unido, além de Coreia do Sul, Índia e Califórnia.</p>
+
+<p>Ela verifica se palavras e padrões de números aparecem no texto. Não é aconselhamento jurídico. As listas de itens vêm de uma pesquisa com data de 2026-12-05.</p>
+
+<h2>Como rodar</h2>
+
+<pre><code>uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page</code></pre>
+
+<p>Requer o <a href="https://docs.astral.sh/uv/">uv</a> e Python 3.11 ou mais recente, sem outras dependências. Sem <code>--country</code>, a ferramenta deduz um país a partir da página e avisa isso na saída. Use códigos como <code>br</code>, <code>jp</code>, <code>de,eu</code> ou <code>uk</code>. Acrescente <code>--full</code> para ver a base, o link da fonte e a condição de cada item, <code>--json</code> para obter JSON e <code>--follow</code> para ler também até 3 páginas de avisos ligadas no mesmo site. <code>sellernotice countries</code> lista os países.</p>
+
+<h2>O que ela verifica</h2>
+
+<table>
+  <thead>
+    <tr><th>Código</th><th>Regras</th><th>Itens</th><th>Situação (em 2026-12-05)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>jp</td><td>Japão: <a href="https://laws.e-gov.go.jp/document?lawid=351AC0000000057">Lei sobre Transações Comerciais Específicas</a>, art. 11, e seu <a href="https://laws.e-gov.go.jp/document?lawid=351M50000400089">regulamento</a>, arts. 23 e 25</td><td>17</td><td>conferido com o texto original</td></tr>
+    <tr><td>de</td><td>Alemanha: <a href="https://www.gesetze-im-internet.de/ddg/__5.html">DDG, seção 5</a> (Impressum)</td><td>8</td><td>fonte primária aberta; redação confirmada por um resumo, não palavra por palavra</td></tr>
+    <tr><td>eu</td><td>Regras comuns da UE: <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32000L0031">Diretiva 2000/31/CE</a>, art. 5; <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32011L0083">Diretiva 2011/83/UE</a>, arts. 6, 9 e 11a</td><td>15</td><td>fonte primária aberta; redação confirmada por um resumo, não palavra por palavra (o item do botão de desistência se apoia em fontes secundárias)</td></tr>
+    <tr><td>uk</td><td>Reino Unido: <a href="https://www.legislation.gov.uk/uksi/2002/2013/regulation/6">E-Commerce Regulations 2002</a>, reg. 6; <a href="https://www.legislation.gov.uk/uksi/2013/3134/schedule/2">Consumer Contracts Regulations 2013</a>, anexo 2</td><td>15</td><td>fonte primária aberta; redação confirmada por um resumo, não palavra por palavra (o item dos 14 dias não foi confirmado)</td></tr>
+    <tr><td>br</td><td>Brasil: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm">Decreto 7.962/2013</a></td><td>9</td><td>fonte primária aberta; redação confirmada por um resumo, não palavra por palavra</td></tr>
+    <tr><td>kr</td><td>Coreia do Sul: Lei de Proteção ao Consumidor no Comércio Eletrônico</td><td>10</td><td>rascunho: a partir de reproduções ou fontes secundárias</td></tr>
+    <tr><td>in</td><td>Índia: Consumer Protection (E-Commerce) Rules, 2020</td><td>9</td><td>rascunho: a partir de reproduções ou fontes secundárias</td></tr>
+    <tr><td>us-ca</td><td>Califórnia: política de privacidade (CalOPPA) e condições de renovação automática. Não é um aviso de identificação do operador.</td><td>5</td><td>rascunho: a partir de reproduções ou fontes secundárias</td></tr>
+  </tbody>
+</table>
+
+<p>Para um vendedor em um país da UE, acrescente <code>eu</code> ao código do país, por exemplo <code>--country de,eu</code>. O conjunto <code>de</code> cobre apenas o Impressum.</p>
+
+<p>Cada item traz sua base, um link para o texto de onde vem e como esse texto foi conferido (fonte primária, reprodução, fonte secundária ou não confirmado). Para kr e in não foi possível obter o texto oficial, então o link leva à página inicial do site oficial. Para us-ca o link é uma reprodução.</p>
+
+<h2>Exemplo de saída</h2>
+
+<p>O repositório inclui um Impressum alemão inventado, <code>examples/de-incomplete.html</code>, com dois itens deixados de fora de propósito. É uma página alemã usada como exemplo, não uma loja brasileira. Abaixo está a saída de <code>sellernotice check examples/de-incomplete.html --country de</code>, sem alterações. A ferramenta escreve a saída em inglês.</p>
+
+<pre><code>Read: examples/de-incomplete.html (file, 296 characters of text)
+Note: Germany&#x27;s rule set here covers the Impressum only. For withdrawal and pre-contract information, add eu: --country de,eu
+Country: de - Germany, given with --country
+Rules: Digital Services Act (DDG) Section 5, provider identification (Impressum)
+Rule status: primary source opened; wording confirmed from a summary, not word for word, as of 2026-12-05
+Sources: https://www.gesetze-im-internet.de/ddg/__5.html
+
+  STATUS                  CONF    SOURCE      ITEM
+  found                   medium  primary     Name and postal address
+  not found               medium  primary     Company form and authorised representative (companies)  (if it applies)
+  not found               medium  primary     Email address (fast electronic contact)
+  found                   high    primary     Commercial register and register number  (if it applies)
+  found                   high    primary     VAT ID (USt-IdNr.) or business ID  (if it applies)
+  not found               low     primary     Supervisory authority  (if it applies)
+  not found               low     primary     Regulated profession: chamber, title, professional rules  (if it applies)
+  not found               low     primary     Notice of winding-up or liquidation  (if it applies)
+Summary: 3 found, 0 label only, 0 mentioned, 0 omitted with statement, 5 not found (4 of them only if they apply) (counts of text matches, not a statement about the law)
+&quot;label only&quot; = label found, value not recognized. &quot;mentioned&quot; = a heading or keyword was seen, but the text does not show whether the details are complete.
+CONF = how sure the text match is (high: matched by shape; low: guessed from headings). SOURCE = how the rule text was checked.
+(if it applies) = only some sellers need this item; see --full.
+For items marked not found or label only, check that your page states them in plain text.
+
+Links that may lead to a notice page (not read; for a URL, --follow reads up to 3 on the same site):
+  Datenschutz -&gt; /datenschutz
+  AGB -&gt; /agb
+
+Important: this checks whether words and patterns appear in the text. It is not advice about the law.
+The item lists come from research dated 2026-12-05; each rule set says how its sources were checked.
+Confirm what applies to you with a professional in your country or the responsible authority&#x27;s own materials.</code></pre>
+
+<h2>O que ela não faz</h2>
+
+<ul>
+  <li>Não dá aconselhamento jurídico e não diz que uma página atende a qualquer norma.</li>
+  <li>Não decide se um item se aplica a você. Os itens marcados com "(if it applies)" dependem de como você vende.</li>
+  <li>Não confere se o que está escrito é correto, completo ou atual. Só informa se o texto aparece.</li>
+  <li>Não vê texto inserido depois por JavaScript nem texto dentro de imagens.</li>
+  <li>Não escreve os textos de aviso por você.</li>
+</ul>
+
+<p>Confirme o que vale para você com um profissional do seu país ou nos materiais do próprio órgão responsável.</p>
+
+<h2>Com o que ela se conecta</h2>
+
+<ul>
+  <li>Ela busca apenas a URL que você informar, com um GET por página. Com <code>--follow</code>, lê também até 3 páginas de avisos ligadas no mesmo host e porta.</li>
+  <li>Redirecionamentos só são seguidos no mesmo host (e entre <code>example.com</code> e <code>www.example.com</code>). Um redirecionamento para outro site encerra a execução.</li>
+  <li>Só lê <code>http://</code>, <code>https://</code> e arquivos locais. Cada página tem limite de 30 segundos e 5 MB.</li>
+  <li>Sem telemetria. Nada mais é enviado a lugar nenhum.</li>
+</ul>
+
+<h2>Código-fonte e licença</h2>
+
+<p>Código-fonte: <a href="https://github.com/fognoc/sellernotice">https://github.com/fognoc/sellernotice</a></p>
+
+<p>Se um item estiver errado, desatualizado ou faltando, envie um pull request para o arquivo de regras em <code>sellernotice/rules/</code>, com a fonte que você conferiu e a data.</p>
+
+<p>Licença: MIT. Veja o arquivo <code>LICENSE</code> no repositório.</p>
+
+<footer>
+<p>Esta página não carrega nada de outros sites e não tem rastreamento.</p>
+<p>Publicado por fognoc.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Sample wording file for sellernotice check --wording (three entries, free to use and change).
+# Sample text for a seller to adapt; not advice about the law. Placeholders are in [brackets].
+# Format: as_of, then one [[wording]] table per country item and language.
+as_of = "2026-12-05"
+
+[[wording]]
+country = "jp"
+item = "phone"
+lang = "ja"
+text = '''
+電話番号: [電話番号]
+[電話番号を載せない場合: 「電話番号は、ご請求があった場合には遅滞なく開示いたします。」]
+'''
+note = "Use the on-request sentence only if you can actually disclose the number without delay (Consumer Affairs Agency Q&A Q15, Q17)."
+source = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+
+[[wording]]
+country = "de"
+item = "email"
+lang = "de"
+text = '''
+E-Mail: [E-Mail-Adresse]
+'''
+note = "Wording requirement taken from a summary, not the law text. An email address is the contact the research names for fast electronic contact."
+source = "https://www.gesetze-im-internet.de/ddg/__5.html"
+
+[[wording]]
+country = "eu"
+item = "email"
+lang = "en"
+text = '''
+Email: [email address]
+'''
+note = "Wording requirement taken from a summary, not the law text. Check the act of the member state you sell from and to."
+source = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"

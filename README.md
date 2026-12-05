@@ -34,6 +34,12 @@ cd sellernotice
 uv run sellernotice check examples/de-incomplete.html --country de
 ```
 
+Or install it as a Claude Code plugin (Claude Code 2.1.275 or later):
+
+```
+/plugin install sellernotice --marketplace fognoc/sellernotice
+```
+
 Python 3.11 or newer. Standard library only.
 
 Options for `check`:
@@ -45,6 +51,7 @@ Options for `check`:
 | `--json` | JSON output. |
 | `--follow` | For a URL: also read up to 3 linked notice pages (Impressum, privacy, terms and similar) on the same host and port. |
 | `--strict` | Exit with 1 if an item needed by every seller (not marked `(if it applies)`) is not found or label only. |
+| `--wording FILE` | Under each item that is not found or label only, show example wording from a wording file (see below). Without it, the output is unchanged. |
 | `--debug` | Show full details when something goes wrong. |
 
 Exit codes: `0` the check ran (even if items are not found), `1` only with `--strict` as above,
@@ -110,6 +117,54 @@ The other columns:
   `reprint` (a copy of the text on another site), `secondary` (summaries or commentary), `unconfirmed`.
 - **(if it applies)** marks items that only some sellers or some ways of selling need. `--full` shows the condition.
 
+## Example wording (`--wording`)
+
+`--wording FILE` reads a wording file and prints, under every item of a checked country that is
+`not found` or `label only`, a block headed `Example wording (adapt it; placeholders in [brackets]):` with the
+example lines, the source link and a note. Items with no entry in the file get nothing extra. A line near the
+top names the file and its "as of" date. With `--json`, each item carries `example_wording` (a list of
+`lang`, `text`, `source`) and `wording_note`, and the report carries `wording` (file, as of, entry count).
+
+Try it with the free sample, which has three entries (one each for jp, de and eu):
+
+```
+uv run sellernotice check examples/de-incomplete.html --country de --wording examples/wording-sample.toml
+```
+
+File format (TOML):
+
+```toml
+as_of = "2026-12-05"
+
+[[wording]]
+country = "de"          # rule file code: jp, de, eu, uk, br, ...
+item = "email"          # the item id in sellernotice/rules/<code>.toml
+lang = "de"             # two-letter language code
+text = '''
+E-Mail: [E-Mail-Adresse]
+'''
+note = "One line: when the item applies or what to adapt."     # optional
+source = "https://www.gesetze-im-internet.de/ddg/__5.html"     # optional; must be the item's source_url
+```
+
+A country can have one entry per item and language. A file that does not follow this format (unknown country
+or item id, missing or empty field, a field that is not a string, a `source` that is not the item's
+`source_url` in the rule file, a note longer than one line) stops the run with exit code 2 and one line that
+names the entry, its line and the field.
+
+The example wording is sample text for you to adapt to your own business. It is not advice about the law, and
+it does not say whether a page meets any rule.
+
+### Wording pack (paid, optional)
+
+The wording pack is a separate wording file with 79 entries for every item of the five rule sets that are not
+drafts: jp (17 entries, Japanese), de (8, German), eu (30: English and German for each of 15 items),
+uk (15, English) and br (9, Portuguese), as of 2026-12-05. Each entry has [bracketed] placeholders for every
+fact, the source link from the rule file, and a note where the research was based on a summary or could not
+confirm a point. The free tool works fully without it. It is sample text to adapt, not advice. kr, in and us-ca
+are not included, because their rule sets are drafts built from reprints or secondary sources.
+Not on sale yet.
+
 ## Countries
 
 | Code | Rules | Items | Status (as of 2026-12-05) |
@@ -161,7 +216,7 @@ It does not:
 
 - Only `http://` and `https://` addresses or local files are read. Other schemes (`file:`, `ftp:`, `data:`,
   `javascript:`) are refused. The HTTP client has no ftp, file or data handlers.
-- One GET per page, User-Agent `sellernotice/0.2`. Each network step waits at most 15 seconds, each page at
+- One GET per page, User-Agent `sellernotice/0.3`. Each network step waits at most 15 seconds, each page at
   most 30 seconds in total, and at most 5 MB of a page is read.
 - Addresses with a user name or password (`http://user:pw@host/`) are not read. Messages show addresses
   without user names, passwords or query strings.
@@ -208,19 +263,28 @@ with the source you checked (a link to the official text if possible) and the da
 | `sellernotice/fetch.py` | Fetches a URL with urllib and picks same-host links for `--follow` |
 | `sellernotice/detect.py` | Decides each item's state; guesses the country |
 | `sellernotice/rules.py` | Loads the rule files |
+| `sellernotice/wording.py` | Reads and checks a wording file for `--wording` |
 | `sellernotice/rules/*.toml` | Items per country: jp, de, eu, uk, br, kr, in, us-ca |
 | `sellernotice/rules/_phrases.toml` | Plain wording for withdrawal, returns and cancellation, one list per language, shared by every country that reads that language |
 | `examples/jp-complete.html` | Made-up Japanese page with all items |
 | `examples/jp-individual.html` | Made-up Japanese page of an individual seller who discloses address and phone on request |
 | `examples/de-incomplete.html` | Made-up German Impressum with two items left out |
+| `examples/wording-sample.toml` | Free sample wording file (three entries: jp, de, eu) for `--wording` |
+| `pack/wording-full.toml` | The paid wording pack; kept out of the repository (`.gitignore`) |
 | `skills/sellernotice/SKILL.md` | Instructions for AI coding tools |
+| `.claude-plugin/plugin.json` | Claude Code plugin manifest (the skill as a plugin) |
+| `.claude-plugin/marketplace.json` | Lets `/plugin install` find the plugin in this repository |
 | `docs/index.html` | Project page (https://fognoc.github.io/sellernotice/) |
+| `docs/ja/index.html` | Japanese project page |
+| `docs/de/index.html` | German project page |
+| `docs/pt-br/index.html` | Brazilian Portuguese project page |
 | `docs/llms.txt` | Short plain-text summary of the project for AI assistants |
 | `tests/test_rules.py` | Rule files are complete and well formed |
 | `tests/test_examples.py` | Expected states for the example pages |
 | `tests/test_inputs.py` | Broken inputs give the promised exit codes and no traceback |
 | `tests/test_fetch.py` | URL input against a local test server |
 | `tests/test_wording.py` | Wording rules, and that the example above matches a real run |
+| `tests/test_wording_file.py` | `--wording` output and file checks, pack coverage, the SSL hint |
 
 ## License
 

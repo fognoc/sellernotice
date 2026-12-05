@@ -10,6 +10,7 @@ from sellernotice.detect import LOW_TEXT, STATUS_ORDER, STATUS_TEXT, check_rule,
 from sellernotice.fetch import fetch_linked, fetch_start_page, is_url, same_host_targets
 from sellernotice.page import InputError, read_file
 from sellernotice.rules import available_codes, load_rule, parse_codes
+from sellernotice.wording import fields_for, load_wording
 
 CHECKED_ON = "2026-12-05"
 DISCLAIMER = [
@@ -28,6 +29,7 @@ LEGEND = [
 MAX_LINK_LINES = 3
 DE_ONLY_NOTE = ("Germany's rule set here covers the Impressum only. "
                 "For withdrawal and pre-contract information, add eu: --country de,eu")
+WORDING_HEADING = "Example wording (adapt it; placeholders in [brackets]):"
 
 
 class _Parser(argparse.ArgumentParser):
@@ -51,6 +53,8 @@ def build_parser():
     check.add_argument("--strict", action="store_true",
                        help="exit with 1 if an item needed by every seller is not found or label only")
     check.add_argument("--follow", action="store_true", help="also read up to 3 linked notice pages on the same host")
+    check.add_argument("--wording", metavar="FILE",
+                       help="show example wording from FILE (TOML) under items not found or label only")
     countries = sub.add_parser("countries", parents=[common], help="list the supported countries")
     countries.add_argument("--json", action="store_true", help="print JSON")
     return parser
@@ -131,10 +135,11 @@ def strict_hit(report):
 
 
 def run_check(args):
+    wording = load_wording(args.wording) if args.wording else None
     page = load_target(args.target)
     rules, chosen_by = choose_rules(args.country, page)
     followed = follow_links(page, rules) if args.follow else []
-    report = build_report(page, rules, chosen_by, followed)
+    report = build_report(page, rules, chosen_by, followed, wording)
     print(render_json(report) if args.json else render_text(report, args.full))
     return 1 if args.strict and strict_hit(report) else 0
 
@@ -150,7 +155,15 @@ def item_record(result):
     }
 
 
-def build_report(page, rules, chosen_by, followed):
+def item_records(rule, text, links, wording):
+    records = [item_record(r) for r in check_rule(rule, text, links)]
+    if wording:
+        for record in records:
+            record.update(fields_for(wording, rule["code"], record["id"], record["status"]))
+    return records
+
+
+def build_report(page, rules, chosen_by, followed, wording=None):
     text = "\n".join([page.text] + [p.text for p in followed])
     links = page.links + [link for p in followed for link in p.links]
     notes = list(page.notes)
@@ -165,10 +178,10 @@ def build_report(page, rules, chosen_by, followed):
         keys = ("code", "name", "scope", "status", "checked")
         record = {k: rule[k] for k in keys} | {"chosen_by": chosen_by, "rule_notes": rule.get("notes", [])}
         record["sources"] = list(dict.fromkeys(item["source_url"] for item in rule["items"]))
-        record["items"] = [item_record(r) for r in check_rule(rule, text, links)]
+        record["items"] = item_records(rule, text, links, wording)
         countries.append(record)
     unread = [] if followed else notice_links(page, rules)
-    return {
+    report = {
         "tool": "sellernotice", "version": __version__,
         "input": {"source": page.source, "kind": page.kind, "final_url": page.final_url,
                   "characters": len(text), "also_read": [p.final_url or p.source for p in followed]},
@@ -176,6 +189,9 @@ def build_report(page, rules, chosen_by, followed):
         "links_not_read": [{"text": t, "href": h} for t, h in unread],
         "disclaimer": DISCLAIMER,
     }
+    if wording:
+        report["wording"] = {k: wording[k] for k in ("file", "as_of", "count")}
+    return report
 
 
 def render_json(report):
@@ -201,6 +217,22 @@ def item_lines(item, full):
         lines.append(f"      applies: {item['applies']}")
         if item["evidence"]:
             lines.append(f"      seen: {item['evidence']}")
+    return lines + wording_lines(item)
+
+
+def wording_lines(item):
+    entries = item.get("example_wording")
+    if not entries:
+        return []
+    lines = [f"      {WORDING_HEADING}"]
+    for entry in entries:
+        if len(entries) > 1:
+            lines.append(f"        Language: {entry['lang']}")
+        lines.extend(f"        {line}".rstrip() for line in entry["text"].splitlines())
+    sources = dict.fromkeys(e["source"] for e in entries if e["source"])
+    lines.extend(f"        Source: {source}" for source in sources)
+    if item["wording_note"]:
+        lines.append(f"        Note: {item['wording_note']}")
     return lines
 
 
@@ -228,6 +260,10 @@ def input_lines(report):
         lines.append(f"Redirected to: {info['final_url']}")
     lines.extend(f"Also read: {url}" for url in info["also_read"])
     lines.extend(f"Note: {note}" for note in report["notes"])
+    if "wording" in report:
+        info = report["wording"]
+        lines.append(f"Wording file: {info['file']} (as of {info['as_of']}; {info['count']} entries; "
+                     "sample text to adapt, not advice)")
     return lines
 
 
