@@ -164,7 +164,7 @@ Japanese), de (8, German), eu (30: English and German for each of 15 items), uk 
 the rule file, and a note where the research was based on a summary or could not confirm a point. For eu, the
 source link goes to the whole directive, and the note names the article (for example Directive 2011/83/EU
 Art. 6(1)(g)). The German withdrawal wording is a short notice, not Germany's official model notice
-(Muster-Widerrufsbelehrung, EGBGB Anlage 1). The free tool works fully without it. It is sample text to adapt, not advice. kr, in and us-ca
+(Muster-Widerrufsbelehrung, EGBGB Anlage 1). The free tool reports which items a page shows; it does not write wording. It is sample text to adapt, not advice. kr, in and us-ca
 are not included, because their rule sets are drafts built from reprints or secondary sources.
 Price: 3 US dollars, one-time payment, no updates, sold through Creem (the seller of record), refund within 14 days:
 https://sellernotice.fognoc.com/#wording-pack
