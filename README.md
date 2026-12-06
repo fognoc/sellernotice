@@ -284,6 +284,9 @@ with the source you checked (a link to the official text if possible) and the da
 | `docs/pt-br/index.html` | Brazilian Portuguese project page |
 | `docs/llms.txt` | Short plain-text summary of the project for AI assistants |
 | `docs/CNAME` | Custom domain of the project page (sellernotice.fognoc.com) for GitHub Pages |
+| `docs/robots.txt` | Tells search engines where the sitemap is |
+| `docs/sitemap.xml` | List of the site pages for search engines |
+| `docs/595bd1e671b7565d4aae759f5be4f04d.txt` | IndexNow key file (lets the site notify search engines of changes) |
 | `docs/terms.html` | Terms of Service for the paid wording pack |
 | `docs/privacy.html` | Privacy Policy for the tool, the project page and the wording pack |
 | `tests/test_rules.py` | Rule files are complete and well formed |
