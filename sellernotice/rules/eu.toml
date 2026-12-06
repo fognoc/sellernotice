@@ -20,7 +20,7 @@ source_status = "primary"
 applies = "All service providers and traders selling at a distance."
 confidence = "medium"
 [items.detect]
-keywords = ["Company name", "Trader", "Operator", "Provided by", "Owned by", "Seller", "Raison sociale", "Ragione sociale", "Razón social"]
+keywords = ["Company name", "Trader", "Operator", "Provided by", "Owned by", "Seller", "Raison sociale", "Ragione sociale", "Razón social", "Angaben gemäß", "Firmenname"]
 
 [[items]]
 id = "address"
@@ -160,7 +160,7 @@ source_status = "primary"
 applies = "Where a right of withdrawal exists."
 confidence = "medium"
 [items.detect]
-keywords = ["Model withdrawal form", "Withdrawal form", "Formulaire de rétractation", "Modulo di recesso", "Formulario de desistimiento"]
+keywords = ["Model withdrawal form", "Withdrawal form", "Formulaire de rétractation", "Modulo di recesso", "Formulario de desistimiento", "Widerrufsformular"]
 
 [[items]]
 id = "return_costs"
@@ -172,7 +172,7 @@ applies = "Where the consumer bears the cost of returning goods."
 confidence = "medium"
 conditional = true
 [items.detect]
-keywords = ["Return costs", "Cost of returning", "Return shipping", "Frais de retour", "Spese di restituzione", "Gastos de devolución"]
+keywords = ["Return costs", "Cost of returning", "Return shipping", "Frais de retour", "Spese di restituzione", "Gastos de devolución", "Kosten der Rücksendung", "Kosten für die Rücksendung", "Rücksendekosten"]
 
 [[items]]
 id = "withdrawal_button"

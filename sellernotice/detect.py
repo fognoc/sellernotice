@@ -166,8 +166,10 @@ def statement_matches(sentence, spec):
 
 
 def check_value(item, text, hits, rule):
+    """detect.value_keywords are labels that count only when the value follows (e.g. 連絡先, "contact")."""
     detect = item["detect"]
-    for hit in hits:
+    value_only = [m for k in detect.get("value_keywords", []) for m in keyword_regex(k).finditer(text)]
+    for hit in sorted(hits + value_only, key=lambda m: m.start()):
         if preceded_by(text, hit.start() - 12, hit.end(), detect):
             continue  # the label itself is part of a shipping line, e.g. "Shipping price"
         value = find_combo(text, *value_window(text, hit), detect)

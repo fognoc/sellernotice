@@ -608,3 +608,109 @@ def test_json_lists_sources_once_each(capsys):
     sources = report["countries"][0]["sources"]
     assert sources == list(dict.fromkeys(sources))
     assert "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031" in sources
+
+
+# Missed items seen on real shop pages (2026-12-06). Each text keeps only the shape that was missed;
+# names and numbers are made up.
+MISSED_SHAPES = [
+    # Postcode after 〒 without a hyphen.
+    ("jp", "address", "found", "事業者の所在地\n〒1000001\n東京都千代田区架空1-2-3"),
+    # Phone under the label 連絡先 (contact).
+    ("jp", "phone", "found", "事業者の所在地\n〒100-0001 東京都千代田区架空1-2-3\n事業者の連絡先\n090-0000-0000"),
+    # German wording of the model form and of the return costs.
+    ("eu", "withdrawal_form", "mentioned", "Sie können dafür das beigefügte Muster-Widerrufsformular verwenden."),
+    ("eu", "return_costs", "mentioned", "Sie tragen die unmittelbaren Kosten der Rücksendung der Waren."),
+    # German Impressum lead line before the trader name.
+    ("eu", "trader_name", "mentioned", "Angaben gemäß § 5 DDG:\nErika Beispiel\nAm Beispielhang 12\n12345 Musterort"),
+    # UK footer: short register and VAT labels, VAT number without GB.
+    ("uk", "register", "found", "Example Trading Ltd\nCo Reg: 01234567 | VAT: 123 4567 89"),
+    ("uk", "register", "found", "Company No. 01234567"),
+    ("uk", "vat_number", "found", "Example Trading Ltd\nCo Reg: 01234567 | VAT: 123 4567 89\n020 7946 0000"),
+]
+
+
+@pytest.mark.parametrize("case", MISSED_SHAPES, ids=[f"{c}-{i}-{n}" for n, (c, i, _, _) in enumerate(MISSED_SHAPES)])
+def test_missed_shapes_are_read(capsys, tmp_path, case):
+    code, item_id, expected, text = case
+    status, _ = check_text(capsys, tmp_path, code, text)
+    assert status[item_id] == expected
+
+
+# One near miss for each shape above: these must not reach the status in the third column or above.
+NEAR_MISSES = [
+    ("jp", "address", "label only", "事業者の所在地\n受付番号 1234567 でお問い合わせください"),
+    ("jp", "phone", "not found", "事業者の連絡先\nお問い合わせフォームからご連絡ください"),
+    ("jp", "seller_name", "not found", "特定商取引法に基づく表記\nHOME\nBLOG\nCATEGORY\nNEW\nトップス"),
+    ("de", "name_address", "not found", "Seite 2\n12345 Ergebnisse"),
+    ("de", "name_address", "not found", "Bestellung vom 12\n10000 Kunden"),
+    ("eu", "address", "not found", "Bestellung vom 12\n10000 Kunden"),
+    ("eu", "phone", "not found", "<html><body><p>Kontakt</p><p><a href='mailto:info@example.com'>Mail</a>"
+                                 "<a href='tel:support'>Anrufen</a></p></body></html>"),
+    ("eu", "withdrawal_form", "not found", "Nutzen Sie unser Kontaktformular für Fragen zum Widerrufsrecht."),
+    ("eu", "return_costs", "not found", "Rücksendung oder Stornierung"),
+    ("eu", "trader_name", "not found",
+     "Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber "
+     "der Seiten verantwortlich."),
+    ("uk", "register", "not found", "VAT Reg No: GB 123 4567 89"),
+    ("uk", "vat_number", "label only", "VAT: call us on 020 7946 0000"),
+    ("uk", "address", "not found", "Use code SAVE10 at checkout. Sizes S to 3XL."),
+    # Brazil: delivery tracking, a refund sentence and product stock are not payment or delivery terms.
+    ("br", "payment_delivery", "not found",
+     "Acompanhe a entrega do pedido\n"
+     "Após a confirmação, nossa equipe fornecerá orientações para regularização da entrega.\n"
+     "O prazo para disponibilização do valor pode variar de acordo com o meio de pagamento utilizado.\n"
+     "A troca estará sujeita à disponibilidade do produto desejado."),
+]
+
+
+@pytest.mark.parametrize("case", NEAR_MISSES, ids=[f"{c}-{i}-{n}" for n, (c, i, _, _) in enumerate(NEAR_MISSES)])
+def test_near_misses_are_not_read_as_the_item(capsys, tmp_path, case):
+    code, item_id, expected, text = case
+    status, _ = check_text(capsys, tmp_path, code, text)
+    assert status[item_id] == expected
+
+
+@pytest.mark.parametrize("text", ["Formas de pagamento\nPix, boleto e cartão de crédito.",
+                                  "Prazo de entrega: até 10 dias úteis."])
+def test_br_payment_and_delivery_terms_are_still_mentioned(capsys, tmp_path, text):
+    status, _ = check_text(capsys, tmp_path, "br", text)
+    assert status["payment_delivery"] == "mentioned"
+
+
+# Shapes with no label that are not the seller's details: an example, a customer, an article, a partner.
+# None of them may count as written ("found" or "mentioned").
+NOT_THE_SELLER = [
+    ("uk", "address", "Free delivery across the UK. Example: send the parcel to SW1A 1AA for testing."),
+    ("uk", "address", "Customer story: Jane from M1 1AE said the candles arrived in two days.\n"
+                      "Stores: Leeds LS1 4AP, Bristol BS1 5TR."),
+    ("uk", "address", "Contact\nExample: send the parcel to SW1A 1AA for testing."),
+    ("jp", "seller_name", "特商法表記の書き方\n初心者向けガイド\nこんにちは\n電話番号\n住所\nメールアドレス"),
+    ("jp", "seller_name",
+     "特定商取引法に基づく表記について解説します\n特商法とは何か\n田中さんの記事\n住所\n電話番号\n販売価格"),
+    ("jp", "seller_name", "特定商取引法に基づく表記\nお問い合わせ\nトップへ戻る\nメールアドレス\n電話番号\n住所"),
+    ("jp", "seller_name", "特定商取引法に基づく表記\nみほんや\n事業者の所在地\n東京都千代田区架空1-2-3"),
+    ("jp", "phone", "<html><body><p>Our partner shop: <a href='tel:0301234567'>their desk</a></p></body></html>"),
+    ("jp", "phone", "<html><body><p>お問い合わせ</p><p>提携店: <a href='tel:0301234567'>窓口</a></p></body></html>"),
+    ("eu", "phone", "<html><body><p>Kontakt</p><p>Partner: <a href='tel:0301234567'>Werkstatt</a></p></body></html>"),
+    ("de", "name_address", "Unser Spaziergang endete\nAm Waldrand 12\n12345 Musterstadt\nbei Kaffee und Kuchen."),
+    ("eu", "address", "Unser Spaziergang endete\nAm Waldrand 12\n12345 Musterstadt\nbei Kaffee und Kuchen."),
+    ("de", "name_address", "Das sagt unsere Kundin:\nIm Tal 5\n10115 Berlin\nSuper Seife!"),
+    ("eu", "address", "Das sagt unsere Kundin:\nIm Tal 5\n10115 Berlin\nSuper Seife!"),
+    ("de", "name_address", "Lieferbeispiel: Schicken Sie das Paket an\nAm Markt 3\n80331 München"),
+    ("eu", "address", "Lieferbeispiel: Schicken Sie das Paket an\nAm Markt 3\n80331 München"),
+    ("de", "name_address", "Kontakt\nLieferbeispiel: Schicken Sie das Paket an\nAm Markt 3\n80331 München"),
+    ("de", "name_address", "Wenn Sie Ihr Widerrufsrecht auszuüben wollen, schreiben Sie an unseren "
+                           "Logistikpartner:\nAuf der Heide 7\n28195 Bremen"),
+    ("eu", "address", "Wenn Sie Ihr Widerrufsrecht auszuüben wollen, schreiben Sie an unseren "
+                      "Logistikpartner:\nAuf der Heide 7\n28195 Bremen"),
+    ("uk", "address", "Our returns partner depot is at 4 Mill Lane, Leeds LS1 4AP"),
+    ("uk", "address", "our supplier, Brown Ltd, 22 Station Road, Reading RG1 1AA"),
+    ("uk", "address", "Where does the postcode SW1A 1AA belong? A quiz about a street whose Address is well known."),
+]
+
+
+@pytest.mark.parametrize("case", NOT_THE_SELLER, ids=[f"{c}-{i}-{n}" for n, (c, i, _) in enumerate(NOT_THE_SELLER)])
+def test_unlabeled_shapes_are_not_read(capsys, tmp_path, case):
+    code, item_id, text = case
+    status, _ = check_text(capsys, tmp_path, code, text)
+    assert status[item_id] not in ("found", "mentioned")

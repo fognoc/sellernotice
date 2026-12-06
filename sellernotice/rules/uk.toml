@@ -55,7 +55,7 @@ applies = "Only if you are entered in a trade or similar register."
 confidence = "medium"
 conditional = true
 [items.detect]
-keywords = ["Company number", "Company registration number", "Registered in England", "Registered in Scotland", "Companies House", "Registration number"]
+keywords = ["Company number", "Company registration number", "Registered in England", "Registered in Scotland", "Companies House", "Registration number", "Company No", "Company Reg", "Co Reg", "Co. Reg", "Co No", "Co. No", "Registered No", "Registered number"]
 pattern = '\b([A-Z]{2}\d{6}|\d{8})\b'
 
 [[items]]
@@ -92,8 +92,9 @@ applies = "Only for activities subject to VAT."
 confidence = "high"
 conditional = true
 [items.detect]
-keywords = ["VAT number", "VAT No", "VAT registration", "VAT reg"]
-pattern = '\bGB\s?\d{3}\s?\d{4}\s?\d{2}\b'
+keywords = ["VAT number", "VAT No", "VAT registration", "VAT reg", "VAT:"]
+# 9 digits as 3-4-2, with or without GB and spaces; not part of a longer run such as a phone number.
+pattern = '(?<![A-Za-z\d])(?<!\d )(GB ?)?\d{3} ?\d{4} ?\d{2}(?! ?\d)'
 
 [[items]]
 id = "price_basis"

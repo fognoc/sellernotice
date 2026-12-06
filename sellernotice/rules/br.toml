@@ -78,7 +78,9 @@ source_status = "primary"
 applies = "All online offers."
 confidence = "medium"
 [items.detect]
-keywords = ["Formas de pagamento", "Pagamento", "Prazo de entrega", "Entrega", "Disponibilidade"]
+# Headings for terms only: bare "entrega", "pagamento" or "disponibilidade" also appear in order tracking,
+# refund sentences and stock notes.
+keywords = ["Formas de pagamento", "Forma de pagamento", "Meios de pagamento", "Condições de pagamento", "Prazo de entrega", "Prazos de entrega", "Política de entrega", "Formas de entrega", "Prazo de envio", "Disponibilidade em estoque", "Disponibilidade de estoque"]
 
 [[items]]
 id = "restrictions"

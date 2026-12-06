@@ -99,7 +99,7 @@ applies = "All sellers. May be left out if the page says it is disclosed without
 confidence = "high"
 [items.detect]
 keywords = ["住所", "所在地", "事業者の住所", "本社", "Address"]
-pattern = '〒\s?\d{3}[-‐]\d{4}|(?<![\d-])\d{3}[-‐]\d{4}(?![\d-])|[一-龥]{2,3}[都道府県][一-龥ぁ-んァ-ヶ]{1,8}[市区町村郡]'
+pattern = '〒\s?\d{3}[-‐]?\d{4}|(?<![\d-])\d{3}[-‐]\d{4}(?![\d-])|[一-龥]{2,3}[都道府県][一-龥ぁ-んァ-ヶ]{1,8}[市区町村郡]'
 on_request = true
 
 [[items]]
@@ -113,6 +113,8 @@ confidence = "high"
 [items.detect]
 keywords = ["電話番号", "電話", "TEL", "Phone"]
 pattern = '(?<![\d-])(0\d{1,4}-\d{1,4}-\d{3,4}|0\d{1,4}\(\d{1,4}\)\d{3,4}|0\d{9,10}|\+81[\s-]?\d{1,4}[\s-]\d{1,4}[\s-]\d{3,4})(?![\d-])'
+# 連絡先 (contact) counts as the label only when a phone number follows it.
+value_keywords = ["連絡先"]
 on_request = true
 
 [[items]]
