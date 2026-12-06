@@ -46,10 +46,12 @@ def test_option_needs_a_file_name(capsys):
     assert "--wording" in capsys.readouterr().err
 
 
-def test_sample_has_three_entries_jp_de_eu():
+def test_sample_has_13_entries_jp_de_eu_uk_br():
     data = tomllib.loads(SAMPLE.read_text(encoding="utf-8"))
     assert data["as_of"] == "2026-12-05"
-    assert sorted(entry["country"] for entry in data["wording"]) == ["de", "eu", "jp"]
+    assert sorted(entry["country"] for entry in data["wording"]) == (
+        ["br"] * 2 + ["de"] * 2 + ["eu"] * 4 + ["jp"] * 3 + ["uk"] * 2
+    )
 
 
 def test_text_output_shows_wording_under_missing_item(capsys):

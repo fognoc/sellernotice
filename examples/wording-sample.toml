@@ -1,4 +1,4 @@
-# Sample wording file for sellernotice check --wording (three entries, free to use and change).
+# Sample wording file for sellernotice check --wording (13 entries, free to use and change).
 # Sample text for a seller to adapt; not advice about the law. Placeholders are in [brackets].
 # Format: as_of, then one [[wording]] table per country item and language.
 as_of = "2026-12-05"
@@ -13,6 +13,43 @@ text = '''
 '''
 note = "Use the on-request sentence only if you can actually disclose the number without delay (Consumer Affairs Agency Q&A Q15, Q17)."
 source = "https://laws.e-gov.go.jp/document?lawid=351M50000400089"
+
+[[wording]]
+country = "jp"
+item = "seller_name"
+lang = "ja"
+text = '''
+販売業者: [法人名 / 個人の場合は戸籍上の氏名または商号]
+[氏名を載せない場合: 「氏名は、ご請求があった場合には遅滞なく開示いたします。」]
+'''
+note = "Rule item marked unconfirmed. A shop or site name alone is not enough (Q&A Q16). Q&A Q15 (checked 2026-12-06) says an individual must show a name, and may leave it out only if the page says the details are provided without delay on request and you can actually do so; use the on-request sentence only then."
+source = "https://www.no-trouble.caa.go.jp/qa/advertising.html"
+
+[[wording]]
+country = "jp"
+item = "returns"
+lang = "ja"
+text = '''
+返品・キャンセル: [返品・キャンセルを受け付ける条件]
+返品の期限: [期限]
+[返品を受け付けない場合はその旨（例: お客様のご都合による返品はお受けできません）]
+'''
+note = "Check for yourself whether and how this right applies to what you sell. Rule item marked secondary. The article was read in the primary text; the 8-day return rule when no return terms are shown comes from the Consumer Affairs Agency Q&A (Q12) and secondary sources."
+source = "https://laws.e-gov.go.jp/document?lawid=351AC0000000057"
+
+[[wording]]
+country = "de"
+item = "name_address"
+lang = "de"
+text = '''
+Angaben gemäß § 5 DDG
+[Vorname Nachname oder Firma]
+[Straße Hausnummer]
+[PLZ Ort]
+[Land]
+'''
+note = "Wording requirement taken from a summary, not the law text. No exception for leaving out an individual's address was found in the research."
+source = "https://www.gesetze-im-internet.de/ddg/__5.html"
 
 [[wording]]
 country = "de"
@@ -33,3 +70,84 @@ Email: [email address]
 '''
 note = "Wording requirement taken from a summary, not the law text. Check the act of the member state you sell from and to."
 source = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+
+[[wording]]
+country = "eu"
+item = "email"
+lang = "de"
+text = '''
+E-Mail: [E-Mail-Adresse]
+'''
+note = "Wording requirement taken from a summary, not the law text. Check the act of the member state you sell from and to. Basis: Directive 2000/31/EC Art. 5(1)(c); Directive 2011/83/EU Art. 6(1)(c) (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083); the source link is the whole Directive 2000/31/EC."
+source = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031"
+
+[[wording]]
+country = "eu"
+item = "withdrawal"
+lang = "en"
+text = '''
+Right of withdrawal: you can withdraw from this contract within 14 days.
+The period starts on [the day you receive the goods / the day the contract is concluded].
+How to withdraw: [how the consumer tells you, e.g. email or letter], to [name], [address], [email].
+[If this product has no right of withdrawal, say so here instead.]
+'''
+note = "Check for yourself whether and how this right applies to what you sell. Wording requirement taken from a summary, not the law text. Basis: Directive 2011/83/EU Art. 6(1)(h) and Art. 9(1); the source link is the whole Directive 2011/83/EU. This is a short notice. It is not the model instructions on withdrawal in Annex I(A) of that directive, and not Germany's official model notice (Muster-Widerrufsbelehrung), which is EGBGB Anlage 1 (zu Artikel 246a § 1 Absatz 2 Satz 2): https://www.gesetze-im-internet.de/bgbeg/art_253anlage_1.html ; the German model withdrawal form is EGBGB Anlage 2: https://www.gesetze-im-internet.de/bgbeg/art_253anlage_2.html"
+source = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+
+[[wording]]
+country = "eu"
+item = "withdrawal"
+lang = "de"
+text = '''
+Widerrufsrecht: Sie können diesen Vertrag binnen 14 Tagen widerrufen.
+Die Frist beginnt [mit dem Tag, an dem Sie die Ware erhalten / mit dem Tag des Vertragsschlusses].
+So widerrufen Sie: [Weg des Widerrufs, z. B. E-Mail oder Brief], an [Name], [Anschrift], [E-Mail].
+[Falls für dieses Produkt kein Widerrufsrecht besteht, stattdessen hier darauf hinweisen.]
+'''
+note = "Check for yourself whether and how this right applies to what you sell. Wording requirement taken from a summary, not the law text. Basis: Directive 2011/83/EU Art. 6(1)(h) and Art. 9(1); the source link is the whole Directive 2011/83/EU. This is a short notice. It is not the model instructions on withdrawal in Annex I(A) of that directive, and not Germany's official model notice (Muster-Widerrufsbelehrung), which is EGBGB Anlage 1 (zu Artikel 246a § 1 Absatz 2 Satz 2): https://www.gesetze-im-internet.de/bgbeg/art_253anlage_1.html ; the German model withdrawal form is EGBGB Anlage 2: https://www.gesetze-im-internet.de/bgbeg/art_253anlage_2.html"
+source = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083"
+
+[[wording]]
+country = "uk"
+item = "name"
+lang = "en"
+text = '''
+Business name: [full name of the business or trader]
+'''
+note = "Wording requirement taken from a summary, not the law text."
+source = "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+
+[[wording]]
+country = "uk"
+item = "cancellation"
+lang = "en"
+text = '''
+Your right to cancel: you can cancel this contract within 14 days.
+How to cancel: [how the customer tells you, e.g. email or letter], to [name], [address], [email].
+[If this product has no right to cancel, say so here instead.]
+'''
+note = "Check for yourself whether and how this right applies to what you sell. Wording requirement taken from a summary, not the law text. The 14 days come from an unconfirmed item (only Schedule 2 was checked). The source link is the information schedule (Schedule 2)."
+source = "https://www.legislation.gov.uk/uksi/2013/3134/schedule/2"
+
+[[wording]]
+country = "br"
+item = "name_cnpj"
+lang = "pt"
+text = '''
+Razão social: [nome empresarial]
+CNPJ: [número do CNPJ]
+(Pessoa física: Nome: [nome completo] - CPF: [número do CPF])
+'''
+note = "Wording requirement taken from a summary, not the law text. Individuals show their CPF."
+source = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"
+
+[[wording]]
+country = "br"
+item = "withdrawal"
+lang = "pt"
+text = '''
+Direito de arrependimento: você pode desistir da compra em até [número] dias a contar de [início do prazo].
+Como desistir: [canal e passos].
+'''
+note = "Check for yourself whether and how this right applies to what you sell. Wording requirement taken from a summary, not the law text. The decree at the source link (Art. 5) gives no number of days, so [número] is left blank. The number is in Lei 8.078/1990 (Código de Defesa do Consumidor) Art. 49: 7 days from signing or from receipt of the product or service, for contracts made outside the business premises (https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm, checked 2026-12-06)."
+source = "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm"

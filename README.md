@@ -125,7 +125,7 @@ example lines, the source link and a note. Items with no entry in the file get n
 top names the file and its "as of" date. With `--json`, each item carries `example_wording` (a list of
 `lang`, `text`, `source`) and `wording_note`, and the report carries `wording` (file, as of, entry count).
 
-Try it with the free sample, which has three entries (one each for jp, de and eu):
+Try it with the free sample, which has 13 entries (jp 3, de 2, uk 2, br 2, and eu 4: two items in English and German):
 
 ```
 uv run sellernotice check examples/de-incomplete.html --country de --wording examples/wording-sample.toml
@@ -166,8 +166,14 @@ source link goes to the whole directive, and the note names the article (for exa
 Art. 6(1)(g)). The German withdrawal wording is a short notice, not Germany's official model notice
 (Muster-Widerrufsbelehrung, EGBGB Anlage 1). The free tool works fully without it. It is sample text to adapt, not advice. kr, in and us-ca
 are not included, because their rule sets are drafts built from reprints or secondary sources.
-Price: 3 US dollars, one-time payment, sold through Creem (the seller of record), refund within 14 days:
+Price: 3 US dollars, one-time payment, no updates, sold through Creem (the seller of record), refund within 14 days:
 https://sellernotice.fognoc.com/#wording-pack
+
+A second product, the wording pack with updates, costs 6 US dollars, one-time payment, with no renewal. It is the
+same file, plus every update of it published in the 12 months after purchase. The rule sources are reviewed once a
+month; when a rule changes, the wording is corrected and the new file replaces the download. Buyers download it again
+from their Creem customer portal, linked from the purchase email. Some months have no update. No update emails are
+promised.
 
 ## Countries
 
@@ -274,7 +280,7 @@ with the source you checked (a link to the official text if possible) and the da
 | `examples/jp-complete.html` | Made-up Japanese page with all items |
 | `examples/jp-individual.html` | Made-up Japanese page of an individual seller who discloses address and phone on request |
 | `examples/de-incomplete.html` | Made-up German Impressum with two items left out |
-| `examples/wording-sample.toml` | Free sample wording file (three entries: jp, de, eu) for `--wording` |
+| `examples/wording-sample.toml` | Free sample wording file (13 entries: jp, de, eu, uk, br) for `--wording` |
 | `pack/wording-full.toml` | The paid wording pack; kept out of the repository (`.gitignore`) |
 | `skills/sellernotice/SKILL.md` | Instructions for AI coding tools |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest (the skill as a plugin) |
