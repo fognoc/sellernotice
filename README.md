@@ -257,6 +257,7 @@ with the source you checked (a link to the official text if possible) and the da
 | File | Role |
 |---|---|
 | `pyproject.toml` | Package settings, lint (ruff) and test (pytest) settings |
+| `.github/workflows/release.yml` | Publishes to PyPI when a version tag is pushed (no API token stored) |
 | `README.md` | This file |
 | `LICENSE` | MIT license |
 | `.gitignore` | Files kept out of the repository |
