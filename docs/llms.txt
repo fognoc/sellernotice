@@ -30,7 +30,7 @@ Network: it fetches only the URL you give (and with --follow, up to 3 linked pag
 
 Paid, optional wording pack (sold through Creem, the seller of record):
 
-- sellernotice wording pack: 3 USD, one time, no updates. One TOML file (wording-full.toml) for --wording with 79 entries as of 2026-12-05: jp 17 (Japanese), de 8 (German), eu 30 (English and German for each of 15 items), uk 15 (English), br 9 (Portuguese). Each entry has [bracketed] placeholders, a one-line note and the source link from the rule file. kr, in and us-ca are not included.
+- sellernotice wording pack: 3 USD, one time, no updates. One TOML file (wording-full.toml) for --wording with 79 entries as of 2026-12-05: 64 items, one entry each, except that each EU item has two (English and German): jp 17 (Japanese), de 8 (German), eu 30 (English and German for each of 15 items), uk 15 (English), br 9 (Portuguese). Each entry has [bracketed] placeholders, a one-line note and the source link from the rule file; for eu the link goes to the whole directive and the note names the article. The German withdrawal wording is a short notice, not Germany's official model notice (Muster-Widerrufsbelehrung, EGBGB Anlage 1). kr, in and us-ca are not included.
 - It is sample text to adapt, not advice about the law.
 - The free tool works fully without it. The free sample examples/wording-sample.toml has three entries.
 

@@ -158,7 +158,7 @@ Confirm what applies to you with a professional in your country or the responsib
 
 <p>Das kostenlose Programm funktioniert vollständig ohne das Paket. Mit <code>--wording DATEI</code> gibt es unter jeder Angabe, die als not found (nicht gefunden) oder label only (nur Überschrift) gemeldet wird, Beispieltexte aus. Ohne diese Option bleibt die Ausgabe unverändert. Das Repository enthält eine kostenlose Beispieldatei, <code>examples/wording-sample.toml</code>, mit drei Einträgen (je einer für jp, de und eu).</p>
 
-<p>Das Formulierungspaket ist eine längere Datei im selben Format, mit 79 Einträgen, Stand 2026-12-05. Es deckt alle Angaben der fünf Regelsätze ab, die keine Entwürfe sind:</p>
+<p>Das Formulierungspaket ist eine längere Datei im selben Format, mit 79 Einträgen, Stand 2026-12-05: 64 Angaben mit je einem Eintrag, nur für jede EU-Angabe zwei (Englisch und Deutsch). Es deckt alle Angaben der fünf Regelsätze ab, die keine Entwürfe sind:</p>
 
 <ul>
   <li>jp: 17 Einträge, auf Japanisch</li>
@@ -168,9 +168,11 @@ Confirm what applies to you with a professional in your country or the responsib
   <li>br: 9 Einträge, auf Portugiesisch</li>
 </ul>
 
-<p>Jeder Eintrag enthält Platzhalter in [eckigen Klammern] für die Fakten, die Sie selbst einsetzen, einen einzeiligen Hinweis und den Quellenlink aus der Regeldatei. Der Hinweis nennt zum Beispiel, wann die Angabe gilt, oder dass die Recherche auf einer Zusammenfassung beruht. kr, in und us-ca sind nicht enthalten, weil ihre Regelsätze Entwürfe aus Nachdrucken oder Sekundärquellen sind.</p>
+<p>Jeder Eintrag enthält Platzhalter in [eckigen Klammern] für die Fakten, die Sie selbst einsetzen, einen einzeiligen Hinweis und den Quellenlink aus der Regeldatei. Der Hinweis nennt zum Beispiel, wann die Angabe gilt, oder dass die Recherche auf einer Zusammenfassung beruht. Bei eu führt der Quellenlink zur ganzen Richtlinie, und der Hinweis nennt den Artikel (zum Beispiel Richtlinie 2011/83/EU Art. 6 Abs. 1 Buchst. g). kr, in und us-ca sind nicht enthalten, weil ihre Regelsätze Entwürfe aus Nachdrucken oder Sekundärquellen sind.</p>
 
 <p>Die Texte sind Beispiele, die Sie an Ihr eigenes Geschäft anpassen. Sie sind keine Rechtsberatung, und ihre Verwendung bedeutet nicht, dass eine Seite eine Vorschrift erfüllt.</p>
+
+<p>Der deutsche Beispieltext zum Widerrufsrecht ist ein kurzer Hinweis. Er ist nicht das amtliche Muster für die Widerrufsbelehrung (EGBGB Anlage 1); sein Hinweis nennt, wo das amtliche Muster steht.</p>
 
 <h3>Was es zur Ausgabe hinzufügt</h3>
 
@@ -199,8 +201,7 @@ Confirm what applies to you with a professional in your country or the responsib
 <p>Kurz gesagt: einmalige Zahlung, kein Konto bei uns, kein Abo, der Quellcode des Programms ist öffentlich, Rückerstattung innerhalb von 14 Tagen, und die Datei ist reiner Text, den Sie vor der Verwendung lesen können.</p>
 
 <p class="buy">
-  <a id="buy" href="#" data-pay-url="https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9" hidden>Formulierungspaket kaufen (3 USD)</a>
-  <span id="not-on-sale">Noch nicht erhältlich.</span>
+  <a id="buy" href="https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9">Formulierungspaket kaufen (3 USD)</a>
 </p>
 
 <p>Die Zahlung wickelt Creem als Verkäufer (seller of record) ab. Auf Wunsch erhalten Sie innerhalb von 14 Tagen den vollen Betrag zurück. Siehe die <a href="../terms.html">Nutzungsbedingungen (Englisch)</a> und die <a href="../privacy.html">Datenschutzerklärung (Englisch)</a>.</p>
@@ -230,17 +231,5 @@ Confirm what applies to you with a professional in your country or the responsib
 <p><a href="../privacy.html">Datenschutzerklärung (Englisch)</a> · <a href="../terms.html">Nutzungsbedingungen (Englisch)</a> · Support: <a href="mailto:hello@fognoc.com">hello@fognoc.com</a></p>
 <p>Veröffentlicht von fognoc.</p>
 </footer>
-
-<script>
-  (function () {
-    var a = document.getElementById("buy");
-    var url = a.getAttribute("data-pay-url");
-    if (url) {
-      a.href = url;
-      a.hidden = false;
-      document.getElementById("not-on-sale").hidden = true;
-    }
-  })();
-</script>
 </body>
 </html>

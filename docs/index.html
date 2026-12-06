@@ -160,7 +160,7 @@ Confirm what applies to you with a professional in your country or the responsib
 
 <p>The free tool works fully without it. With <code>--wording FILE</code>, the tool prints example wording under each item that is not found or label only. Without it, the output is unchanged. The repository includes a free sample wording file, <code>examples/wording-sample.toml</code>, with three entries (one each for jp, de and eu).</p>
 
-<p>The wording pack is a longer wording file in the same format, with 79 entries as of 2026-12-05. It covers every item of the five rule sets that are not drafts:</p>
+<p>The wording pack is a longer wording file in the same format, with 79 entries as of 2026-12-05: 64 items, one entry each, except that each EU item has two (English and German). It covers every item of the five rule sets that are not drafts:</p>
 
 <ul>
   <li>jp: 17 entries, in Japanese</li>
@@ -170,9 +170,11 @@ Confirm what applies to you with a professional in your country or the responsib
   <li>br: 9 entries, in Portuguese</li>
 </ul>
 
-<p>Each entry has [bracketed] placeholders for the facts you fill in, a one-line note, and the source link from the rule file. The note says, for example, when the item applies, or that the research relied on a summary. kr, in and us-ca are not included, because their rule sets are drafts built from reprints or secondary sources.</p>
+<p>Each entry has [bracketed] placeholders for the facts you fill in, a one-line note, and the source link from the rule file. The note says, for example, when the item applies, or that the research relied on a summary. For eu, the source link goes to the whole directive, and the note names the article (for example Directive 2011/83/EU Art. 6(1)(g)). kr, in and us-ca are not included, because their rule sets are drafts built from reprints or secondary sources.</p>
 
 <p>The wording is sample text for you to change to fit your own business. It is not advice about the law, and using it does not mean that a page meets any rule.</p>
+
+<p>The German withdrawal wording is a short notice. It is not Germany's official model notice (Muster-Widerrufsbelehrung, EGBGB Anlage 1); its note says where to find the official model.</p>
 
 <h3>What it adds to the output</h3>
 
@@ -201,8 +203,7 @@ Confirm what applies to you with a professional in your country or the responsib
 <p>In short: one-time payment, no account with us, no subscription, the source of the tool is public, refund within 14 days, and the file is plain text you can read before using it.</p>
 
 <p class="buy">
-  <a id="buy" href="#" data-pay-url="https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9" hidden>Buy the wording pack (3 USD)</a>
-  <span id="not-on-sale">Not on sale yet.</span>
+  <a id="buy" href="https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9">Buy the wording pack (3 USD)</a>
 </p>
 
 <p>Payment is handled by Creem, the seller of record. Full refund on request within 14 days. See the <a href="terms.html">Terms of Service</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
@@ -232,17 +233,5 @@ Confirm what applies to you with a professional in your country or the responsib
 <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · Support: <a href="mailto:hello@fognoc.com">hello@fognoc.com</a></p>
 <p>Published by fognoc.</p>
 </footer>
-
-<script>
-  (function () {
-    var a = document.getElementById("buy");
-    var url = a.getAttribute("data-pay-url");
-    if (url) {
-      a.href = url;
-      a.hidden = false;
-      document.getElementById("not-on-sale").hidden = true;
-    }
-  })();
-</script>
 </body>
 </html>
