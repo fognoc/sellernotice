@@ -73,7 +73,7 @@
 
 <h2>Ausführen</h2>
 
-<pre><code>uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page</code></pre>
+<pre><code>uvx sellernotice check https://example.com/your-page</code></pre>
 
 <p>Sie brauchen <a href="https://docs.astral.sh/uv/">uv</a> und Python 3.11 oder neuer; weitere Abhängigkeiten gibt es nicht. Ohne <code>--country</code> errät das Programm ein Land anhand der Seite und sagt das in der Ausgabe. Länder geben Sie als Codes an, etwa <code>jp</code>, <code>de,eu</code> oder <code>uk</code>. Mit <code>--full</code> erscheinen zu jeder Angabe Grundlage, Quellenlink und Bedingung, mit <code>--json</code> kommt die Ausgabe als JSON, und mit <code>--follow</code> liest es zusätzlich bis zu 3 verlinkte Hinweisseiten derselben Website. <code>sellernotice countries</code> listet die Länder auf.</p>
 
@@ -214,7 +214,7 @@ Confirm what applies to you with a professional in your country or the responsib
 
 <pre><code>sellernotice check https://example.com/your-page --country de,eu --wording wording-full.toml</code></pre>
 
-<p>Mit uvx stellen Sie wie unter „Ausführen“ <code>uvx --from git+https://github.com/fognoc/sellernotice</code> davor.</p>
+<p>Mit uvx stellen Sie wie unter „Ausführen“ <code>uvx</code> davor.</p>
 
 <p>Kommt die Datei nicht an oder stimmt etwas nicht, schreiben Sie an <a href="mailto:hello@fognoc.com">hello@fognoc.com</a>.</p>
 

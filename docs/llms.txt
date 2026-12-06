@@ -6,7 +6,7 @@ Use it when someone asks to check their 特商法 表記, asks whether their pag
 
 Run it (needs uv and Python 3.11 or later, no dependencies):
 
-    uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page
+    uvx sellernotice check https://example.com/your-page
 
 Options: --country (jp, de, eu, uk, br, kr, in, us-ca; comma-separated; guessed if left out), --full (basis, source link and condition per item), --json, --follow (read up to 3 linked notice pages on the same site), --strict (exit 1 if an item every seller needs is not found), --wording FILE (print sample wording to adapt, with a note and source link, under items not found or label only; a free sample is examples/wording-sample.toml; sample text, not advice).
 

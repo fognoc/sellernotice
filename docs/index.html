@@ -75,7 +75,7 @@
 
 <h2>Run it</h2>
 
-<pre><code>uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page</code></pre>
+<pre><code>uvx sellernotice check https://example.com/your-page</code></pre>
 
 <p>It needs <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.11 or later, and has no dependencies. Without <code>--country</code>, one country is guessed from the page, and the output says so. Use codes such as <code>jp</code>, <code>de,eu</code> or <code>uk</code>. Add <code>--full</code> for the basis, source link and condition of each item, <code>--json</code> for JSON, and <code>--follow</code> to also read up to 3 linked notice pages on the same site. <code>sellernotice countries</code> lists the countries.</p>
 
@@ -216,7 +216,7 @@ Confirm what applies to you with a professional in your country or the responsib
 
 <pre><code>sellernotice check https://example.com/your-page --country jp --wording wording-full.toml</code></pre>
 
-<p>With uvx, put <code>uvx --from git+https://github.com/fognoc/sellernotice</code> in front, as in "Run it" above.</p>
+<p>With uvx, put <code>uvx</code> in front, as in "Run it" above.</p>
 
 <p>If the file does not arrive or something is wrong, email <a href="mailto:hello@fognoc.com">hello@fognoc.com</a>.</p>
 

@@ -23,7 +23,7 @@ or a paid service quickly, often with an AI coding tool, and want a list of what
 With [uv](https://docs.astral.sh/uv/) (no install needed):
 
 ```
-uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://shop.example.com/notice --country jp
+uvx sellernotice check https://shop.example.com/notice --country jp
 ```
 
 Or from a clone:

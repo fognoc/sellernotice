@@ -73,7 +73,7 @@
 
 <h2>使い方</h2>
 
-<pre><code>uvx --from git+https://github.com/fognoc/sellernotice sellernotice check https://example.com/your-page</code></pre>
+<pre><code>uvx sellernotice check https://example.com/your-page</code></pre>
 
 <p><a href="https://docs.astral.sh/uv/">uv</a> と Python 3.11 以降が要ります。ほかに入れる部品はありません。<code>--country</code> を付けないと、ページから国を 1 つ推測し、推測したことを出力に書きます。国は <code>jp</code>、<code>de,eu</code>、<code>uk</code> のようなコードで指定します。<code>--full</code> を付けると項目ごとの根拠・出典リンク・条件が出ます。<code>--json</code> は JSON で出します。<code>--follow</code> を付けると、同じサイト内でリンクされている表示ページも 3 つまで読みます。<code>sellernotice countries</code> で国の一覧が出ます。</p>
 
@@ -221,7 +221,7 @@ Confirm what applies to you with a professional in your country or the responsib
 
 <pre><code>sellernotice check https://example.com/your-page --country jp --wording wording-full.toml</code></pre>
 
-<p>uvx で動かす時は、「使い方」と同じく前に <code>uvx --from git+https://github.com/fognoc/sellernotice</code> を付けます。</p>
+<p>uvx で動かす時は、「使い方」と同じく前に <code>uvx</code> を付けます。</p>
 
 <p>ファイルが届かない時や、何かおかしい時は <a href="mailto:hello@fognoc.com">hello@fognoc.com</a> へメールしてください。</p>
 
