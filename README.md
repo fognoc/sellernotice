@@ -289,6 +289,8 @@ with the source you checked (a link to the official text if possible) and the da
 | `docs/ja/index.html` | Japanese project page |
 | `docs/de/index.html` | German project page |
 | `docs/pt-br/index.html` | Brazilian Portuguese project page |
+| `docs/check-seller-notice.html` | Article: which seller details a shop shows in the EU, UK and Japan, a manual checklist, and the tool |
+| `docs/ja/tokushoho-check.html` | Japanese article: checking a 特定商取引法に基づく表記 page by hand and with the tool |
 | `docs/llms.txt` | Short plain-text summary of the project for AI assistants |
 | `docs/CNAME` | Custom domain of the project page (sellernotice.fognoc.com) for GitHub Pages |
 | `docs/robots.txt` | Tells search engines where the sitemap is |

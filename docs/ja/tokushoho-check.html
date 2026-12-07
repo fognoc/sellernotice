@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>特定商取引法に基づく表記の必須項目を点検する方法と無料のチェックツール</title>
+<meta name="description" content="特定商取引法に基づく表記の必須項目を自動チェックする無料のチェックツール（オープンソース）の使い方と、法令と消費者庁の Q&amp;A を元に手で確かめる手順。法律上の助言ではありません。">
+<link rel="canonical" href="https://sellernotice.fognoc.com/ja/tokushoho-check.html">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7;
+    --fg: #1d1c1a;
+    --accent: #8a3a10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --fg: #e7e4dd;
+      --accent: #e3a66c;
+    }
+  }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    max-width: 68ch;
+    font-family: "BIZ UDPGothic", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.2rem; line-height: 1.4; margin: 2.5rem 0 0.5rem; }
+  a { color: var(--accent); }
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Liberation Mono", monospace; }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  pre {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--fg);
+    border-bottom: 1px solid var(--fg);
+    margin: 1rem 0;
+  }
+  pre code { font-size: inherit; overflow-wrap: normal; white-space: pre; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.25rem 0; }
+  em, i { font-style: normal; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--fg); }
+  .buy { font-weight: 600; }
+  footer { margin-top: 3rem; }
+</style>
+</head>
+<body>
+
+<p><a href="./">sellernotice のページ</a></p>
+
+<h1>ネットショップの「特定商取引法に基づく表記」を自分で点検する方法</h1>
+
+<p>要約: 特定商取引法の表記に何を書くか、抜けがないかを、法令と消費者庁の Q&amp;A を元に項目ごとに確かめる手順です。手で見る方法と、無料の点検ツールを使う方法を載せます。</p>
+
+<h2>何を書けばいいか分からない、抜けが怖い</h2>
+
+<p>ネットで物やサービスを売ると、「特定商取引法に基づく表記」のページが要ります。けれど、何を書けば足りるのかは条文を読まないと分かりません。ほかの店のページを写すと、要らない項目が入ったり、要る項目が抜けたりします。制作を請ける人も、納品の前に抜けを確かめたいはずです。</p>
+
+<p>まず求められる項目を出典つきで並べ、次に手で確かめる手順、最後に無料の道具の使い方を書きます。</p>
+
+<h2>求められる項目と出典</h2>
+
+<p>根拠は特定商取引に関する法律の第 11 条（通信販売の広告）と、同法施行規則の第 23 条・第 25 条です。</p>
+
+<ul>
+  <li>法律: <a href="https://laws.e-gov.go.jp/document?lawid=351AC0000000057">https://laws.e-gov.go.jp/document?lawid=351AC0000000057</a></li>
+  <li>施行規則: <a href="https://laws.e-gov.go.jp/document?lawid=351M50000400089">https://laws.e-gov.go.jp/document?lawid=351M50000400089</a></li>
+  <li>消費者庁の Q&amp;A（通信販売の広告）: <a href="https://www.no-trouble.caa.go.jp/qa/advertising.html">https://www.no-trouble.caa.go.jp/qa/advertising.html</a></li>
+</ul>
+
+<h3>どの店にも要る項目</h3>
+
+<table>
+  <thead>
+    <tr><th>項目</th><th>根拠</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>販売価格（送料を別に取るなら送料も）</td><td>法 第 11 条 1 号</td></tr>
+    <tr><td>代金の支払時期と支払方法</td><td>法 第 11 条 2 号</td></tr>
+    <tr><td>商品の引渡時期（サービスなら提供時期）</td><td>法 第 11 条 3 号</td></tr>
+    <tr><td>申込みの撤回・契約の解除（返品）の決まり</td><td>法 第 11 条 5 号</td></tr>
+    <tr><td>販売業者の氏名または名称</td><td>法 第 11 条 6 号、規則 第 23 条 1 号</td></tr>
+    <tr><td>住所</td><td>法 第 11 条 6 号、規則 第 23 条 1 号</td></tr>
+    <tr><td>電話番号</td><td>法 第 11 条 6 号、規則 第 23 条 1 号</td></tr>
+  </tbody>
+</table>
+
+<h3>売り方によって要る項目</h3>
+
+<table>
+  <thead>
+    <tr><th>項目</th><th>要る場合</th><th>根拠</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>代表者または責任者の氏名</td><td>法人がネットで広告する時</td><td>規則 第 23 条 2 号</td></tr>
+    <tr><td>価格と送料以外にかかる費用</td><td>手数料などを買い手が払う時</td><td>規則 第 23 条 4 号</td></tr>
+    <tr><td>定期購入の条件（金額・期間）</td><td>定期購入や継続して届ける契約の時</td><td>規則 第 23 条 7 号</td></tr>
+    <tr><td>動作環境</td><td>ソフトやデジタルの品を売る時</td><td>規則 第 23 条 6 号</td></tr>
+    <tr><td>契約に合わない品の扱い</td><td>その決まりを設けている時</td><td>規則 第 23 条 5 号</td></tr>
+    <tr><td>申込みの期間</td><td>期間を限って売る時</td><td>法 第 11 条 4 号</td></tr>
+    <tr><td>数量の制限などの特別な条件</td><td>その条件がある時</td><td>規則 第 23 条 8 号</td></tr>
+    <tr><td>日本国内の事務所</td><td>外国の法人などが売る時</td><td>規則 第 23 条 3 号</td></tr>
+    <tr><td>電子メールアドレス</td><td>電子メールで広告する時</td><td>規則 第 23 条 10 号</td></tr>
+    <tr><td>書面を請求された時の費用</td><td>項目を省いて請求時に書面で渡し、費用がかかる時</td><td>規則 第 23 条 9 号</td></tr>
+  </tbody>
+</table>
+
+<h3>個人の店主が気をつける点</h3>
+
+<p>ここは消費者庁の Q&amp;A に書かれている内容です。細かい条件は出典で確かめてください。</p>
+
+<ul>
+  <li>名前は、戸籍上の氏名か商号を書きます。店の名前やサイト名だけでは足りません（Q16）。</li>
+  <li>住所と電話番号は、「請求があれば遅滞なく開示する」と書き、実際にそうできる場合に省けます（Q15、Q17）。</li>
+  <li>私書箱を書いても、住所を表示したことにはなりません（Q19）。</li>
+  <li>通信販売にクーリング・オフはありません。ただし、商品を受け取った日から 8 日以内は申込みの撤回や解除ができます。返品の送料は買った人の負担です。広告に返品の決まり（返品特約）をはっきり書いている場合は、その決まりに従います（Q12）。</li>
+</ul>
+
+<h2>手で確かめる手順</h2>
+
+<ol>
+  <li>自分の売り方を書き出します。法人か個人か、定期購入はあるか、デジタルの品か、送料や手数料を別に取るか、です。</li>
+  <li>上の表から、自分に要る項目に印を付けます。</li>
+  <li>表記のページで、印を付けた項目が書かれているかを 1 つずつ見ます。見出しだけで中身が空の行がないかも見ます。</li>
+  <li>住所や電話番号を省くなら、「請求があれば遅滞なく開示する」旨の文があるかを確かめます。</li>
+  <li>商品ページやカートの価格・送料・支払時期が、表記のページと食い違っていないかを見ます。</li>
+  <li>迷った項目は、出典か専門家に確かめます。</li>
+</ol>
+
+<h2>無料の道具で同じ確認をする</h2>
+
+<p>sellernotice は、販売ページ（URL またはファイル）を読み、上の項目がページの文字の中にあるかを、項目ごとに報告する無料の道具です。MIT ライセンスで公開されています。出力は英語です。</p>
+
+<h3>インストールせずに試す</h3>
+
+<p>uv が入っていれば、次の 1 行で動きます。URL は自分のページに置き換えてください。</p>
+
+<pre><code>uvx sellernotice check https://shop.example.com/notice --country jp</code></pre>
+
+<p><code>--full</code> を付けると、項目ごとの根拠と出典リンク、どんな場合に要るかも出ます。</p>
+
+<h3>実際の出力</h3>
+
+<p>下は、リポジトリに入っている架空の個人販売者のページ <code>examples/jp-individual.html</code> を、リポジトリのフォルダで点検した出力です。手を加えていません。このページは住所と電話番号を載せず、「ご請求があった場合には、遅滞なく開示いたします。」と書いています。</p>
+
+<pre><code>$ python -m sellernotice check examples/jp-individual.html --country jp
+Read: examples/jp-individual.html (file, 240 characters of text)
+Country: jp - Japan, given with --country
+Rules: Act on Specified Commercial Transactions, Art. 11 (mail order) and its Ordinance, Art. 23 and 25
+Rule status: checked against the primary text, as of 2026-12-05
+Sources: https://laws.e-gov.go.jp/document?lawid=351AC0000000057 https://www.no-trouble.caa.go.jp/qa/advertising.html https://laws.e-gov.go.jp/document?lawid=351M50000400089
+
+  STATUS                  CONF    SOURCE      ITEM
+  found                   high    primary     Selling price (and shipping, if charged separately)
+  mentioned               medium  primary     Payment timing and method
+  mentioned               medium  primary     Delivery or service start timing
+  mentioned               medium  secondary   Cancellation and returns
+  mentioned               medium  unconfirmed Seller name (registered name or trade name)
+  omitted with statement  medium  primary     Address
+  omitted with statement  medium  primary     Phone number
+  not found               medium  primary     Name of the representative or person in charge  (if it applies)
+  not found               medium  primary     Costs other than the price and shipping  (if it applies)
+  found                   high    primary     Email address  (if it applies)
+  not found               medium  primary     Terms of a recurring contract (amount, period)  (if it applies)
+  not found               low     primary     System requirements (software or downloads)  (if it applies)
+  not found               low     primary     Terms for goods that do not match the contract  (if it applies)
+  not found               low     primary     Order period  (if it applies)
+  not found               low     primary     Special sales conditions (quantity limits and so on)  (if it applies)
+  not found               low     primary     Office in Japan (foreign sellers)  (if it applies)
+  not found               low     primary     Fee for sending the details on paper  (if it applies)
+Summary: 2 found, 0 label only, 4 mentioned, 2 omitted with statement, 9 not found (9 of them only if they apply) (counts of text matches, not a statement about the law)
+&quot;label only&quot; = label found, value not recognized. &quot;mentioned&quot; = a heading or keyword was seen, but the text does not show whether the details are complete.
+CONF = how sure the text match is (high: matched by shape; low: guessed from headings). SOURCE = how the rule text was checked.
+(if it applies) = only some sellers need this item; see --full.
+For items marked not found or label only, check that your page states them in plain text.
+
+Links that may lead to a notice page (not read; for a URL, --follow reads up to 3 on the same site):
+  プライバシーポリシー -&gt; privacy.html
+
+Important: this checks whether words and patterns appear in the text. It is not advice about the law.
+The item lists come from research dated 2026-12-05; each rule set says how its sources were checked.
+Confirm what applies to you with a professional in your country or the responsible authority&#x27;s own materials.</code></pre>
+
+<h3>結果の読み方</h3>
+
+<ul>
+  <li>found: 項目の見出しと、電話番号や価格などの形をした値が見つかった。</li>
+  <li>mentioned: 見出しや言葉はあったが、中身が揃っているかは分からない。自分の目で読んでください。</li>
+  <li>omitted with statement: 住所や電話番号の代わりに、請求があれば開示する旨の文が近くにあった。</li>
+  <li>not found: 見つからなかった。<code>(if it applies)</code> の付いた項目は、売り方によっては要りません。</li>
+</ul>
+
+<p>この例では、売り方によって要る項目が 9 つ not found です。どれが自分に要るかは、上の表で判断します。</p>
+
+<h3>AI アシスタントに頼む時の依頼文</h3>
+
+<p>Claude Code などコマンドを動かせる AI に、次の文をそのまま貼れます。URL だけ書き換えてください。</p>
+
+<pre><code>https://shop.example.com/notice の特定商取引法に基づく表記を点検してください。
+uvx sellernotice check &lt;URL&gt; --country jp --full を実行し、
+not found と label only の項目を、根拠の条文と出典リンクつきで日本語の一覧にしてください。
+法律上の判断はせず、出力に書かれていることだけを伝えてください。</code></pre>
+
+<h2>道具に出来ないこと</h2>
+
+<ul>
+  <li>法律の助言ではありません。ページが法律を満たしているかは言いません。</li>
+  <li>項目が文字としてあるかを見るだけです。書かれた内容が正しいか、最新かは見ません。</li>
+  <li>JavaScript で後から描かれる文字は読めません。画像の中の文字も読みません。</li>
+  <li>ある項目が自分に要るかどうかは判断しません。</li>
+  <li>珍しい書き方は見落とすことがあります。<code>--full</code> で拾った文を確かめてください。</li>
+</ul>
+
+<p>表記の文例をまとめた有料の文例集もあります（3 米ドル、12 か月の更新付きは 6 米ドル）。点検そのものは、無料の道具だけで出来ます。</p>
+
+<p>ソース: <a href="https://github.com/fognoc/sellernotice">https://github.com/fognoc/sellernotice</a></p>
+
+<footer>
+<p>このページはほかのサイトから何も読み込まず、利用状況の追跡もしません。</p>
+<p><a href="../privacy.html">プライバシーポリシー（英語）</a> · <a href="../terms.html">利用規約（英語）</a> · 問い合わせ: <a href="mailto:hello@fognoc.com">hello@fognoc.com</a></p>
+<p>公開: fognoc</p>
+</footer>
+</body>
+</html>

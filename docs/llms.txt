@@ -42,6 +42,8 @@ Links:
 - Project page in Japanese: https://sellernotice.fognoc.com/ja/
 - Project page in German: https://sellernotice.fognoc.com/de/
 - Project page in Brazilian Portuguese: https://sellernotice.fognoc.com/pt-br/
+- Article: how to check that an online shop shows the seller information the law asks for (EU, UK, Japan), with a manual checklist: https://sellernotice.fognoc.com/check-seller-notice.html
+- Article in Japanese: how to check a 特定商取引法に基づく表記 page by hand and with the tool: https://sellernotice.fognoc.com/ja/tokushoho-check.html
 - Privacy Policy: https://sellernotice.fognoc.com/privacy.html
 - Terms of Service: https://sellernotice.fognoc.com/terms.html
 - Buy the wording pack (3 USD): https://creem.io/payment/prod_Sxo4nMyZ2F1XJPEKFLWx9

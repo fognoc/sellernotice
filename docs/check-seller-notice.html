@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>How to check that your online shop shows the seller information the law asks for (EU, UK, Japan)</title>
+<meta name="description" content="Which seller details an online shop must show in the EU, UK and Japan, with links to the official texts and a manual checklist, and how to use sellernotice, a free open-source checker for the required items on shop legal notice pages (Japan tokushoho, the German Impressum, EU, UK and Brazil). Not advice about the law.">
+<link rel="canonical" href="https://sellernotice.fognoc.com/check-seller-notice.html">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7;
+    --fg: #1d1c1a;
+    --accent: #8a3a10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --fg: #e7e4dd;
+      --accent: #e3a66c;
+    }
+  }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    max-width: 68ch;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.2rem; line-height: 1.4; margin: 2.5rem 0 0.5rem; }
+  a { color: var(--accent); }
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Liberation Mono", monospace; }
+  code { font-size: 0.92em; overflow-wrap: anywhere; }
+  pre {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--fg);
+    border-bottom: 1px solid var(--fg);
+    margin: 1rem 0;
+  }
+  pre code { font-size: inherit; overflow-wrap: normal; white-space: pre; }
+  ul { padding-left: 1.25rem; }
+  li { margin: 0.25rem 0; }
+  em, i { font-style: normal; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--fg); }
+  .buy { font-weight: 600; }
+  footer { margin-top: 3rem; }
+</style>
+</head>
+<body>
+
+<p><a href="./">sellernotice project page</a></p>
+
+<h1>How to check that your online shop shows the seller information the law asks for (EU, UK, Japan)</h1>
+
+<p>Summary: Which seller details an online shop must show in the EU, UK and Japan, with links to the official texts, a manual checklist and a free command-line check.</p>
+
+<h2>The problem: what to write, and what you might have missed</h2>
+
+<p>If you sell online, the law in most places asks you to show who you are, how to reach you, what the buyer will pay, and how cancellation or returns work. The trouble is finding out exactly which items apply. Copying another shop's legal page is risky: it may list things you do not need and leave out things you do. If you build shops for clients, you also want a way to check a page before it goes live.</p>
+
+<p>This article lists the items with links to the official texts, gives a manual checklist, and then shows a free tool that runs the same check on a page.</p>
+
+<h2>What each place asks for</h2>
+
+<p>The lists below come from the rule files of the tool described later, which were researched on 2026-12-05. They are a starting point, not a full statement of the law. Where a point matters to you, read the source.</p>
+
+<h3>European Union</h3>
+
+<p>The EU sets shared rules in two directives. Each member state carries them into its own act, so also check the act of the country you sell from and to.</p>
+
+<ul>
+  <li>E-Commerce Directive 2000/31/EC, Art. 5(1): <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000L0031</a></li>
+  <li>Consumer Rights Directive 2011/83/EU, Art. 6, 9 and 11a: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083</a></li>
+</ul>
+
+<p>Items for every trader selling to consumers at a distance: trader name, geographic address, email address, telephone number, total price including taxes and delivery costs, payment and delivery arrangements, and the right of withdrawal (14 days, and how to use it). If there is no right of withdrawal, the trader must say so.</p>
+
+<p>Items that depend on how you sell: trade register and number, supervisory authority, regulated profession details, complaint handling policy, the model withdrawal form, who pays for returning goods, and contract duration, termination, minimum term and deposits.</p>
+
+<p>A newer item is a withdrawal function (a button or link) on the site, added to Art. 11a by Directive (EU) 2023/2673 and applying from 2026-06-19. The amending text itself was not retrieved in the research; this item rests on law firm summaries, so check it against the official text.</p>
+
+<p>Germany adds its own Impressum rules in DDG Section 5 (<a href="https://www.gesetze-im-internet.de/ddg/__5.html">https://www.gesetze-im-internet.de/ddg/__5.html</a>). A German seller needs both the Impressum and the EU items.</p>
+
+<h3>United Kingdom</h3>
+
+<ul>
+  <li>Electronic Commerce (EC Directive) Regulations 2002, reg. 6: <a href="https://www.legislation.gov.uk/uksi/2002/2013/regulation/6">https://www.legislation.gov.uk/uksi/2002/2013/regulation/6</a></li>
+  <li>Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, Schedule 2: <a href="https://www.legislation.gov.uk/uksi/2013/3134/schedule/2">https://www.legislation.gov.uk/uksi/2013/3134/schedule/2</a></li>
+</ul>
+
+<p>Items for every seller: name, geographic address, email address, and, where prices are shown, whether they include tax and delivery. For distance contracts with consumers: total price and delivery charges, payment and delivery arrangements, cancellation rights and how to cancel (or a statement that there is no right to cancel), and the 14-day cancellation period.</p>
+
+<p>The 14-day item is marked unconfirmed in the research: only Schedule 2 was checked, not the regulation that sets the period (<a href="https://www.legislation.gov.uk/uksi/2013/3134">https://www.legislation.gov.uk/uksi/2013/3134</a>). Read the regulation yourself.</p>
+
+<p>Items that depend on how you sell: trade register and number, supervisory authority, regulated profession, VAT number, complaint handling policy, who pays return costs, and subscription duration and how to end it.</p>
+
+<h3>Japan</h3>
+
+<ul>
+  <li>Act on Specified Commercial Transactions, Art. 11: <a href="https://laws.e-gov.go.jp/document?lawid=351AC0000000057">https://laws.e-gov.go.jp/document?lawid=351AC0000000057</a></li>
+  <li>Its Ordinance, Art. 23 and 25: <a href="https://laws.e-gov.go.jp/document?lawid=351M50000400089">https://laws.e-gov.go.jp/document?lawid=351M50000400089</a></li>
+  <li>Consumer Affairs Agency Q&amp;A on mail-order ads: <a href="https://www.no-trouble.caa.go.jp/qa/advertising.html">https://www.no-trouble.caa.go.jp/qa/advertising.html</a></li>
+</ul>
+
+<p>Items for every seller: selling price (and shipping if charged separately), payment timing and method, delivery timing, cancellation and returns, seller name, address and phone number. An individual must give their legal name or trade name; a shop or site name alone is not enough (Q&amp;A Q16). The address and phone number may be left out if the page says they will be disclosed without delay on request and the seller can actually do that (Q15, Q17). If no return terms are shown, returns within 8 days of receipt are allowed (Q12).</p>
+
+<p>Items that depend on how you sell: representative's name (corporations), costs beyond price and shipping, subscription terms, system requirements for software, terms for goods that do not match the contract, order period, special conditions, an office in Japan for foreign sellers, email address for ads sent by email, and any fee for sending the details on paper.</p>
+
+<h3>The three side by side</h3>
+
+<table>
+  <thead>
+    <tr><th></th><th>EU</th><th>UK</th><th>Japan</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Name and address</td><td>Yes</td><td>Yes</td><td>Yes; the address may be left out on the conditions above</td></tr>
+    <tr><td>Email</td><td>Yes</td><td>Yes</td><td>Only for ads sent by email</td></tr>
+    <tr><td>Phone</td><td>Yes (consumer sales)</td><td>Where available (Consumer Contracts Regulations 2013, Schedule 2 (c)); the tool does not check it</td><td>Yes; may be left out on the conditions above</td></tr>
+    <tr><td>Total price and delivery costs</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Cancellation or returns</td><td>14-day withdrawal right</td><td>14-day cancellation right (item unconfirmed)</td><td>Withdrawal within 8 days of receipt, buyer pays return shipping; your own return terms apply if the ad states them</td></tr>
+    <tr><td>Withdrawal button on the site</td><td>From 2026-06-19 (secondary sources)</td><td>Not in the lists above</td><td>Not in the lists above</td></tr>
+  </tbody>
+</table>
+
+<p>"Not in the lists above" means the tool's rule files do not include it. It does not mean the law has no such rule.</p>
+
+<h2>Check it by hand</h2>
+
+<ol>
+  <li>Write down how you sell: company or individual, consumers or businesses, goods or digital content, one-off or subscription, and where your buyers are.</li>
+  <li>From the lists above, mark the items that apply to you.</li>
+  <li>Open your legal or notice page and look for each marked item. Watch for headings with nothing under them.</li>
+  <li>Compare the product pages and checkout with the notice page: price, delivery costs and cancellation terms should match.</li>
+  <li>For anything you are unsure of, read the source or ask a professional in that country.</li>
+</ol>
+
+<h2>Run the same check with a free tool</h2>
+
+<p>sellernotice is a free, open-source (MIT) command-line tool. It reads one page, a URL or a file, and reports for each item whether it was found in the text.</p>
+
+<h3>Try it without installing</h3>
+
+<p>With uv installed:</p>
+
+<pre><code>uvx sellernotice check https://shop.example.com/notice --country de,eu</code></pre>
+
+<p>Use <code>--country uk</code> or <code>--country jp</code> for the other rule sets. For a seller in an EU member state, add <code>eu</code> to the country code: the <code>de</code> set covers the Impressum only. <code>--full</code> adds the legal basis, the source link and the condition for each item.</p>
+
+<h3>Real output</h3>
+
+<p>This is the output for <code>examples/de-incomplete.html</code>, a made-up German Impressum in the repository that leaves out two items on purpose. It was run from the repository folder and is shown unchanged.</p>
+
+<pre><code>$ python -m sellernotice check examples/de-incomplete.html --country de
+Read: examples/de-incomplete.html (file, 296 characters of text)
+Note: Germany&#x27;s rule set here covers the Impressum only. For withdrawal and pre-contract information, add eu: --country de,eu
+Country: de - Germany, given with --country
+Rules: Digital Services Act (DDG) Section 5, provider identification (Impressum)
+Rule status: primary source opened; wording confirmed from a summary, not word for word, as of 2026-12-05
+Sources: https://www.gesetze-im-internet.de/ddg/__5.html
+
+  STATUS                  CONF    SOURCE      ITEM
+  found                   medium  primary     Name and postal address
+  not found               medium  primary     Company form and authorised representative (companies)  (if it applies)
+  not found               medium  primary     Email address (fast electronic contact)
+  found                   high    primary     Commercial register and register number  (if it applies)
+  found                   high    primary     VAT ID (USt-IdNr.) or business ID  (if it applies)
+  not found               low     primary     Supervisory authority  (if it applies)
+  not found               low     primary     Regulated profession: chamber, title, professional rules  (if it applies)
+  not found               low     primary     Notice of winding-up or liquidation  (if it applies)
+Summary: 3 found, 0 label only, 0 mentioned, 0 omitted with statement, 5 not found (4 of them only if they apply) (counts of text matches, not a statement about the law)
+&quot;label only&quot; = label found, value not recognized. &quot;mentioned&quot; = a heading or keyword was seen, but the text does not show whether the details are complete.
+CONF = how sure the text match is (high: matched by shape; low: guessed from headings). SOURCE = how the rule text was checked.
+(if it applies) = only some sellers need this item; see --full.
+For items marked not found or label only, check that your page states them in plain text.
+
+Links that may lead to a notice page (not read; for a URL, --follow reads up to 3 on the same site):
+  Datenschutz -&gt; /datenschutz
+  AGB -&gt; /agb
+
+Important: this checks whether words and patterns appear in the text. It is not advice about the law.
+The item lists come from research dated 2026-12-05; each rule set says how its sources were checked.
+Confirm what applies to you with a professional in your country or the responsible authority&#x27;s own materials.</code></pre>
+
+<p>The email address is "not found" and is needed by every provider under this rule set, so that is the first thing to fix. The other four "not found" items are marked "(if it applies)"; decide from the lists above whether they apply to you.</p>
+
+<h3>A request you can paste into an AI assistant</h3>
+
+<p>For an assistant that can run commands, such as Claude Code:</p>
+
+<pre><code>Check the seller notice on https://shop.example.com/notice.
+Run: uvx sellernotice check &lt;URL&gt; --country uk --full
+List the items that are &quot;not found&quot; or &quot;label only&quot;, with the legal basis and source link for each.
+Do not judge whether the page meets the law; report only what the output says.</code></pre>
+
+<h2>What the tool cannot do</h2>
+
+<ul>
+  <li>It is not legal advice and does not say whether a page meets any rule.</li>
+  <li>It checks whether an item appears in the text, not whether what is written is correct, complete or up to date.</li>
+  <li>It does not see text drawn later by JavaScript, or text inside images.</li>
+  <li>It does not decide whether an item applies to you.</li>
+  <li>Matching by words and number shapes can miss unusual wording or pick up the wrong thing. Use <code>--full</code> to see the text it matched.</li>
+</ul>
+
+<p>There is also a paid wording pack with example wording to adapt (3 US dollars, or 6 US dollars with 12 months of updates). The free tool is all you need for the check itself.</p>
+
+<p>Source code: <a href="https://github.com/fognoc/sellernotice">https://github.com/fognoc/sellernotice</a></p>
+
+<footer>
+<p>This page loads nothing from other sites and has no tracking.</p>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · Support: <a href="mailto:hello@fognoc.com">hello@fognoc.com</a></p>
+<p>Published by fognoc.</p>
+</footer>
+</body>
+</html>
