@@ -1,8 +1,10 @@
 """URL input against two local http.server instances in threads. Nothing leaves this machine."""
 
 import json
+import socket
 import threading
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -16,6 +18,7 @@ JP_PAGE = (ROOT / "examples/jp-individual.html").read_bytes()
 SHOP_LINK = "<html lang='ja'><body><p>shop</p><a href='{href}'>特定商取引法</a></body></html>"
 SEEN = {"a": [], "b": []}
 PORTS = {}
+REAL_IS_PUBLIC = getattr(fetch, "is_public_address", lambda ip: None)
 
 
 def make_handler(name):
@@ -100,6 +103,8 @@ def clean(monkeypatch):
     for name in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("NO_PROXY", "*")
+    # The test servers run on 127.0.0.1, which the tool itself never reads.
+    monkeypatch.setattr(fetch, "is_public_address", lambda ip: ip == "127.0.0.1" or REAL_IS_PUBLIC(ip), raising=False)
     SEEN["a"].clear()
     SEEN["b"].clear()
 
@@ -283,7 +288,74 @@ def test_errors_do_not_show_query_strings(server, capsys):
     assert f"{server}/missing" in out.err
 
 
+@pytest.mark.parametrize("ip", ["127.0.0.1", "10.0.0.5", "172.16.0.1", "192.168.1.1", "169.254.169.254",
+                                "100.64.0.1", "0.0.0.0", "224.0.0.1", "::1", "fe80::1", "fc00::1", "::ffff:127.0.0.1",
+                                "64:ff9b::a00:1", "64:ff9b::7f00:1", "::127.0.0.1", "fec0::1", "::ffff:0:7f00:1",
+                                "::ffff:93.184.216.34", "::93.184.216.34"])
+def test_private_and_local_addresses_are_not_public(ip):
+    assert REAL_IS_PUBLIC(ip) is False
+
+
+@pytest.mark.parametrize("ip", ["93.184.216.34", "2606:4700::1111", "64:ff9b::5db8:d822"])
+def test_public_addresses_are_public(ip):
+    assert REAL_IS_PUBLIC(ip) is True
+
+
+def fake_dns(monkeypatch, names):
+    """Each name in names resolves to its address; every other name resolves as usual."""
+    real = socket.getaddrinfo
+
+    def getaddrinfo(host, port, *args, **kwargs):
+        if host not in names:
+            return real(host, port, *args, **kwargs)
+        ip = names[host]
+        family = socket.AF_INET6 if ":" in ip else socket.AF_INET
+        return [(family, socket.SOCK_STREAM, 6, "", (ip, port) if family == socket.AF_INET else (ip, port, 0, 0))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
+
+
+@pytest.mark.parametrize("ip", ["127.0.0.1", "10.0.0.5", "169.254.169.254", "::1"])
+def test_name_that_resolves_to_a_private_address_is_not_contacted(capsys, monkeypatch, ip):
+    monkeypatch.setattr(fetch, "is_public_address", REAL_IS_PUBLIC)
+    fake_dns(monkeypatch, {"intranet.example": ip})
+    connects = []
+
+    def create_connection(*args, **kwargs):
+        connects.append(args)
+        raise OSError("refused by the test")
+
+    monkeypatch.setattr(socket, "create_connection", create_connection)
+    code, out = run(capsys, "check", "http://intranet.example/", "--country", "jp")
+    assert code == 2
+    assert connects == []
+    assert f"intranet.example resolves to a private or local address ({ip})" in out.err
+
+
+def test_redirect_to_a_private_address_is_not_followed(server, capsys, monkeypatch):
+    # The first connection is allowed; the redirect opens a second one, which now resolves to a local address.
+    checks = []
+    monkeypatch.setattr(fetch, "is_public_address", lambda ip: checks.append(ip) or len(checks) == 1)
+    code, out = run(capsys, "check", f"{server}/same", "--country", "jp")
+    assert code == 2
+    assert paths("a") == ["/same"]
+    assert "private or local address" in out.err
+
+
+def test_proxy_on_this_machine_is_used_but_a_private_target_is_not(server, capsys, monkeypatch):
+    monkeypatch.delenv("NO_PROXY")
+    monkeypatch.setenv("HTTP_PROXY", f"http://127.0.0.1:{PORTS['b']}")
+    fake_dns(monkeypatch, {"intranet.example": "10.0.0.5", "shop.example": "93.184.216.34"})
+    code, out = run(capsys, "check", "http://intranet.example/ok", "--country", "jp")
+    assert code == 2
+    assert paths("b") == []
+    assert "private or local address" in out.err
+    run(capsys, "check", "http://shop.example/ok", "--country", "jp")
+    assert paths("b") == ["http://shop.example/ok"]  # the proxy on 127.0.0.1 was contacted for a public name
+
+
 def test_opener_has_no_ftp_file_or_data_handler():
-    names = {type(h).__name__ for h in fetch.build_opener_for("http://a.example/").handlers}
+    handlers = fetch.build_opener_for("http://a.example/").handlers
+    names = {type(h).__name__ for h in handlers}
     assert not names & {"FTPHandler", "CacheFTPHandler", "FileHandler", "DataHandler"}
-    assert "HTTPHandler" in names
+    assert any(isinstance(h, urllib.request.HTTPHandler) for h in handlers)

@@ -168,6 +168,96 @@ def test_de_address_needs_street_and_postcode(capsys, tmp_path):
     assert items["name_address"]["confidence"] == "high"
 
 
+# Wording seen on real UK shops (2026-12-07) that the rules missed.
+@pytest.mark.parametrize(
+    ("item_id", "text", "expected"),
+    [
+        ("email", "T: 01234 567890\nE: sales@shop.example", "found"),
+        ("price_basis", "Mugs from £8.00 EXCL. VAT", "mentioned"),
+        ("price_basis", "Taxes calculated at checkout.", "mentioned"),
+        ("price_basis", "Tax included. Shipping calculated at checkout.", "mentioned"),
+        ("address", "Hebridean Tea\nColl View, Caolis, Isle of Tiree, PA77 6TS", "found"),
+    ],
+    ids=["email-e-colon", "excl-vat", "taxes-at-checkout", "tax-included", "address-no-heading"],
+)
+def test_uk_wording_from_real_shops(capsys, tmp_path, item_id, text, expected):
+    status, _ = check_text(capsys, tmp_path, "uk", text)
+    assert status[item_id] == expected
+
+
+def test_uk_address_without_heading_is_medium_and_needs_a_comma(capsys, tmp_path):
+    _, items = check_text(capsys, tmp_path, "uk", "Coll View, Caolis, Isle of Tiree, PA77 6TS")
+    assert items["address"]["confidence"] == "medium"
+    for text in ["Order AB1 2CD was sent", "Sizes M L XL2 3XL", "Code: PA77 6TS"]:
+        status, _ = check_text(capsys, tmp_path, "uk", text)
+        assert status["address"] == "not found", text
+    status, _ = check_text(capsys, tmp_path, "uk", "Address:\nUnit 5 Leeds LS1 4AP")
+    assert status["address"] == "found"  # with a heading, no comma is needed (as before)
+
+
+@pytest.mark.parametrize("text", ["E: see the form below", "TYPE: loose leaf, 50g", "Size E: 12"])
+def test_uk_e_colon_without_an_email_is_not_found(capsys, tmp_path, text):
+    status, _ = check_text(capsys, tmp_path, "uk", text)
+    assert status["email"] in ("label only", "not found")
+
+
+# Words that mean something else, seen on real shops (2026-12-07, second run). The texts are made up.
+OTHER_MEANING = [
+    # Abwicklung = handling an order, not a company being wound up.
+    ("de", "liquidation", "Wir nutzen Ihre Daten ausschließlich zur Abwicklung Ihrer Online-Bestellung."),
+    ("de", "liquidation", "Zur Abwicklung von Zahlungen kann sich der Anbieter weiterer Zahlungsdienste bedienen."),
+    # The data protection authority is not the authority that licenses the business.
+    ("de", "supervisory_authority", "Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren:"),
+    ("de", "supervisory_authority",
+     "Im Falle von Verstößen gegen die DSGVO steht Ihnen ein Beschwerderecht bei einer Aufsichtsbehörde zu."),
+    # A complaint to the data protection regulator is not the shop's complaint handling.
+    ("uk", "complaints", "Lodge a complaint with the ICO (Information Commissioner's Office)"),
+    # Closing a customer's account is not a subscription term.
+    ("uk", "subscription_terms",
+     "We may take measures to suspend or terminate your account if we suspect any misuse or unauthorised access."),
+    # Ending a subscription is not the right to cancel a distance contract.
+    ("uk", "cancellation", "Yes. You can cancel your subscription. If you'd rather have a break, email us."),
+    # A number or a "label:" right before the comma: not a place name before a postcode.
+    ("uk", "address", "Total 5, AB1 2CD"),
+    ("uk", "address", "Qty 5, SW1A 1AA ref"),
+    ("uk", "address", "Colour: red, B1 2CD"),
+    # The keyword is inside a sentence that goes on; the address on the next line belongs to something else.
+    ("uk", "email", "Offers and news by email. Unsubscribe any time. Privacy\nnews@shop.example"),
+]
+
+
+@pytest.mark.parametrize("case", OTHER_MEANING, ids=[f"{c}-{i}-{n}" for n, (c, i, _) in enumerate(OTHER_MEANING)])
+def test_words_with_another_meaning_are_not_the_item(capsys, tmp_path, case):
+    code, item_id, text = case
+    status, _ = check_text(capsys, tmp_path, code, text)
+    assert status[item_id] not in ("found", "mentioned")
+
+
+# The same items in the sense the rule means: still read.
+SAME_ITEM_STILL_READ = [
+    ("de", "liquidation", "mentioned", "Beispiel GmbH i.L.\nAm Markt 3\n80331 München"),
+    ("de", "liquidation", "mentioned", "Beispiel GmbH in Liquidation"),
+    ("de", "liquidation", "mentioned", "Die Gesellschaft ist in Abwicklung befindlich."),
+    ("de", "supervisory_authority", "mentioned", "Zuständige Aufsichtsbehörde: Landratsamt Musterkreis"),
+    ("uk", "complaints", "mentioned", "If you have any complaints about your order, follow our complaints procedure."),
+    ("uk", "subscription_terms", "mentioned", "Your subscription renews every month until you end it."),
+    ("uk", "cancellation", "mentioned", "You can cancel your order within 14 days of delivery."),
+    ("uk", "address", "found", "Coll View, Caolis, Isle of Tiree, PA77 6TS"),
+    ("uk", "address", "found", "Unit 4, 12 High Street, LS1 4AP"),
+    ("uk", "email", "found", "We're Example Trading Ltd. You can contact us at:\nhelp@shop.example"),
+    ("uk", "price_basis", "mentioned", "Shipping, taxes, and discounts calculated at checkout."),
+    ("uk", "price_basis", "mentioned", "Shipping, taxes, and discount codes calculated at checkout."),
+]
+
+
+@pytest.mark.parametrize("case", SAME_ITEM_STILL_READ,
+                         ids=[f"{c}-{i}-{n}" for n, (c, i, _, _) in enumerate(SAME_ITEM_STILL_READ)])
+def test_the_item_in_its_own_sense_is_still_read(capsys, tmp_path, case):
+    code, item_id, expected, text = case
+    status, _ = check_text(capsys, tmp_path, code, text)
+    assert status[item_id] == expected
+
+
 @pytest.mark.parametrize(
     ("code", "item_id", "text"),
     [
@@ -560,7 +650,7 @@ def test_rule_status_wording(code, status):
 def test_version():
     from sellernotice import __version__
 
-    assert __version__ == "0.3.0"
+    assert __version__ == "0.3.1"
 
 
 def test_en_us_alone_does_not_pick_us_ca(capsys, tmp_path):

@@ -40,6 +40,9 @@ NOT_A_PURCHASE = re.compile(
 )
 PERIOD = re.compile("\\d+\\s?(days?|Tagen?|jours|giorni|días|dias|dagen|dni|\\u65e5\\u9593?|\\uc77c)", re.I)
 SENTENCE_END = re.compile("[.!?\\u3002\\uff01\\uff1f\\n]")  # also the Japanese full stop and marks
+# After a keyword, the end of a sentence followed by more text on the same line: the keyword is part of a running
+# sentence ("news by email. Unsubscribe any time"), not a label, so the next line is not its value.
+SENTENCE_GOES_ON = re.compile("[.!?]\\s+\\S|[\\u3002\\uff01\\uff1f]\\s*\\S")
 
 
 @dataclass
@@ -92,9 +95,12 @@ VALIDATORS = {"cnpj_cpf": cnpj_cpf_ok}
 
 
 def value_window(text, hit):
-    """From the end of the keyword to the end of the next line, capped at VALUE_SPAN characters."""
+    """From the end of the keyword to the end of the next line, capped at VALUE_SPAN characters.
+
+    Only to the end of the keyword's own line when a sentence ends after the keyword and the line goes on.
+    """
     end = text.find("\n", hit.end())
-    if end >= 0:
+    if end >= 0 and not SENTENCE_GOES_ON.search(text, hit.end(), end):
         end = text.find("\n", end + 1)
     end = len(text) if end < 0 else end
     return hit.end(), min(end, hit.end() + VALUE_SPAN)
@@ -176,7 +182,9 @@ def check_value(item, text, hits, rule):
         if value:
             return Result(item, "found", snippet(text, hit.start(), value.end()))
     if detect.get("standalone"):
-        value = find_combo(text, 0, len(text), detect)
+        # detect.standalone_near, if set, replaces detect.near for a value with no label (a stricter shape).
+        alone = dict(detect, near=detect.get("standalone_near", detect.get("near")))
+        value = find_combo(text, 0, len(text), alone)
         if value:
             return Result(item, "found", snippet(text, value.start(), value.end()), "medium")
     statement = find_statement(rule, text, hits) if detect.get("on_request") else ""
@@ -214,15 +222,25 @@ def check_sentence(item, text, hits):
     return Result(item, "not found")
 
 
+def drop_other_meanings(text, hits, detect):
+    """Hits whose sentence matches none of detect.not_in_sentence (e.g. "Datenschutz" for a supervisory authority)."""
+    patterns = [re.compile(p, re.I) for p in detect.get("not_in_sentence", [])]
+    if not patterns:
+        return hits
+    return [hit for hit in hits if not any(p.search(sentence_around(text, hit)) for p in patterns)]
+
+
 def check_item(item, text, links, rule):
     detect = item["detect"]
     regexes = [keyword_regex(k) for k in detect["keywords"]]
     hits = sorted((m for r in regexes for m in r.finditer(text)), key=lambda m: m.start())
+    hits = drop_other_meanings(text, hits, detect)
     evidence = link_hit(links, regexes) if detect.get("in_links") else ""
     if evidence:
         return Result(item, "found", evidence, "medium")
     if detect.get("sentence"):
         wording = [m for p in detect.get("sentence_patterns", []) for m in re.finditer(p, text, re.I)]
+        wording = drop_other_meanings(text, wording, detect)
         return check_sentence(item, text, sorted(hits + wording, key=lambda m: m.start()))
     if "pattern" in detect:
         return check_value(item, text, hits, rule)

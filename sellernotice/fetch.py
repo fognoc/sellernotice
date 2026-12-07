@@ -2,10 +2,14 @@
 
 Redirects are followed only to the same host name and port (or from http to https on the same host),
 at most 5 times. The opener is built by hand with no ftp, file or data handlers.
+Only public addresses are contacted: a connection (redirects included) is made only when no address the host
+name resolves to is loopback, private, link-local or otherwise not public, and only to the addresses checked.
 """
 
 import http.client
+import ipaddress
 import re
+import socket
 import ssl
 import time
 import urllib.request
@@ -25,6 +29,8 @@ SCHEME_MESSAGE = "only http and https addresses or local files are read"
 SCHEME_SHAPE = re.compile(r"^([A-Za-z][A-Za-z0-9+.-]*):")
 DEFAULT_PORTS = {"http": 80, "https": 443}
 SSL_HINT = "hint: save the page from your browser and pass the file instead"
+NAT64 = ipaddress.ip_network("64:ff9b::/96")
+NOT_PUBLIC_V6 = tuple(ipaddress.ip_network(n) for n in ("::/96", "::ffff:0:0/96", "::ffff:0:0:0/96", "fec0::/10"))
 
 
 class RedirectRefused(Exception):
@@ -116,13 +122,87 @@ class _SameSiteRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, *rest[:-1], target)
 
 
+def is_public_address(ip):
+    """False for loopback, private, link-local, shared, reserved, multicast and unspecified addresses.
+
+    IPv6 forms that carry an IPv4 address are refused (IPv4-compatible, -mapped, -translated), and so is the old
+    site-local range; for NAT64 (64:ff9b::/96) the IPv4 address inside is judged.
+    """
+    address = ipaddress.ip_address(ip.split("%")[0])
+    if address.version == 6:
+        if address in NAT64:
+            address = ipaddress.IPv4Address(int(address) & 0xFFFFFFFF)
+        elif any(address in network for network in NOT_PUBLIC_V6):
+            return False
+    return address.is_global and not address.is_multicast
+
+
+def public_addresses(host, port):
+    """getaddrinfo results for host. InputError if any address it resolves to is not public."""
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    for *_, sockaddr in infos:
+        if not is_public_address(sockaddr[0]):
+            raise InputError(f"{host} resolves to a private or local address ({sockaddr[0]}); it is not read")
+    return infos
+
+
+def connect_public(address, timeout, source_address=None):
+    """socket.create_connection, but only to the checked addresses, so a second lookup cannot change them."""
+    host, port = address
+    error = OSError(f"no address found for {host}")
+    for *_, sockaddr in public_addresses(host, port):
+        try:
+            return socket.create_connection(sockaddr[:2], timeout, source_address)
+        except OSError as exc:
+            error = exc
+    raise error
+
+
+class _PublicHTTPConnection(http.client.HTTPConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = connect_public  # http.client opens its socket through this attribute
+
+
+class _PublicHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = connect_public  # as above; TLS is set up on the socket it returns
+
+
+PUBLIC_CONNECTIONS = {
+    http.client.HTTPConnection: _PublicHTTPConnection,
+    http.client.HTTPSConnection: _PublicHTTPSConnection,
+}
+
+
+class _PublicOnly:
+    """Direct: connect only to public addresses. Through a proxy (which may be on this machine): check the
+    target's name first, then connect to the proxy as usual."""
+
+    def do_open(self, http_class, req, **kwargs):
+        target = urlsplit(req.full_url)
+        if req.host != target.netloc:  # urllib has set a proxy for this request
+            public_addresses(target.hostname, target.port or DEFAULT_PORTS[target.scheme])
+            return super().do_open(http_class, req, **kwargs)
+        return super().do_open(PUBLIC_CONNECTIONS[http_class], req, **kwargs)
+
+
+class _PublicHTTPHandler(_PublicOnly, urllib.request.HTTPHandler):
+    pass
+
+
+class _PublicHTTPSHandler(_PublicOnly, urllib.request.HTTPSHandler):
+    pass
+
+
 def build_opener_for(start_url, allow_www=False):
     opener = urllib.request.OpenerDirector()
     handlers = [
         urllib.request.ProxyHandler(),
         urllib.request.UnknownHandler(),
-        urllib.request.HTTPHandler(),
-        urllib.request.HTTPSHandler(),
+        _PublicHTTPHandler(),
+        _PublicHTTPSHandler(),
         urllib.request.HTTPDefaultErrorHandler(),
         _SameSiteRedirect(start_url, allow_www),
         urllib.request.HTTPErrorProcessor(),

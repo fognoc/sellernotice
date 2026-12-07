@@ -32,6 +32,11 @@ confidence = "high"
 [items.detect]
 keywords = ["Address", "Registered office", "Registered address", "Head office"]
 pattern = '\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b'
+# With no heading, a postcode counts only right after a comma on its line, and only when the word before the
+# comma is made of letters (a place name: "Isle of Tiree, PA77 6TS") and does not come right after a number or
+# a "label:" ("Total 5, AB1 2CD" and "Colour: red, B1 2CD" do not count).
+standalone = true
+standalone_near = '(?<![\d:][ \t])(?<![\d:])\b[A-Za-z][A-Za-z-]*,[ \t]*[A-Z]{1,2}\d[A-Z\d]?[ \t]*\d[A-Z]{2}\b'
 
 [[items]]
 id = "email"
@@ -42,7 +47,9 @@ source_status = "primary"
 applies = "All information society service providers."
 confidence = "high"
 [items.detect]
+# "E:" (as in "T: ... E: sales@...") counts only with an email address after it.
 keywords = ["Email", "E-mail", "Contact", "Mail"]
+value_keywords = ["E:"]
 pattern = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 
 [[items]]
@@ -105,7 +112,7 @@ source_status = "primary"
 applies = "Where prices are shown."
 confidence = "medium"
 [items.detect]
-keywords = ["inc VAT", "inc. VAT", "incl. VAT", "including VAT", "inclusive of VAT", "excluding VAT", "ex VAT", "exc VAT", "delivery included", "plus delivery", "free delivery"]
+keywords = ["inc VAT", "inc. VAT", "incl. VAT", "including VAT", "inclusive of VAT", "excluding VAT", "ex VAT", "exc VAT", "exc. VAT", "excl VAT", "excl. VAT", "delivery included", "plus delivery", "free delivery", "tax included", "taxes included", "tax calculated at checkout", "taxes calculated at checkout", "taxes and shipping calculated at checkout", "shipping calculated at checkout", "taxes, and discounts calculated at checkout", "taxes, and discount codes calculated at checkout", "taxes and discounts calculated at checkout", "taxes and discount codes calculated at checkout"]
 
 [[items]]
 id = "total_price"
@@ -144,6 +151,8 @@ applies = "Where the trader has one."
 confidence = "medium"
 [items.detect]
 keywords = ["Complaint", "Complaints"]
+# A complaint to the data protection regulator (ICO) is not the trader's own complaint handling.
+not_in_sentence = ['\bICO\b', 'Information Commissioner', 'data protection', 'personal data', 'privacy']
 
 [[items]]
 id = "cancellation"
@@ -159,6 +168,8 @@ keywords = ["Right to cancel", "Cancellation rights", "Cancellation period", "Ca
 sentence = true
 # Plain wording: the shared lists for these languages in _phrases.toml.
 phrase_languages = ["en"]
+# Ending a subscription is not the right to cancel a distance contract.
+not_in_sentence = ['\bcancel\w*\s+(your\s+|the\s+|this\s+|a\s+|any\s+)?subscriptions?\b']
 
 [[items]]
 id = "cancellation_period"
@@ -174,6 +185,7 @@ keywords = ["Right to cancel", "Cancellation period", "Cancel this contract", "C
 sentence = true
 # Plain wording: the shared lists for these languages in _phrases.toml.
 phrase_languages = ["en"]
+not_in_sentence = ['\bcancel\w*\s+(your\s+|the\s+|this\s+|a\s+|any\s+)?subscriptions?\b']
 # Mentioned only when the same sentence also has a 14-day period.
 need = '\b(14|fourteen)\s*(calendar\s+)?days?\b'
 
@@ -200,3 +212,5 @@ confidence = "low"
 conditional = true
 [items.detect]
 keywords = ["Subscription", "Renews", "Minimum term", "Terminate", "Duration of the contract"]
+# Closing or suspending a customer's account is not the end of a subscription.
+not_in_sentence = ['\b(suspend|terminate|close|delete|disable)\w*\s+(or\s+\w+\s+)?(your|the|this|their|any|a)\s+(user\s+|customer\s+)?accounts?\b']

@@ -88,6 +88,8 @@ confidence = "low"
 conditional = true
 [items.detect]
 keywords = ["Aufsichtsbehörde", "zuständige Behörde", "Supervisory authority"]
+# The data protection authority (complaints about personal data) is not the authority that licenses the business.
+not_in_sentence = ['datenschutz', '\bdsgvo\b', 'personenbezogen', 'data protection', '\bgdpr\b', '\bbeschwer']
 
 [[items]]
 id = "profession"
@@ -111,4 +113,5 @@ applies = "Only for a stock company or limited company in liquidation."
 confidence = "low"
 conditional = true
 [items.detect]
-keywords = ["Abwicklung", "Liquidation", "i.L.", "in Liquidation"]
+# Company forms only: "Abwicklung" alone usually means handling an order or a payment.
+keywords = ["i.L.", "i. L.", "in Liquidation", "in Abwicklung befindlich", "GmbH in Abwicklung", "UG in Abwicklung", "AG in Abwicklung", "KG in Abwicklung", "eG in Abwicklung", "Gesellschaft in Abwicklung"]

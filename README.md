@@ -102,7 +102,7 @@ What the states mean:
 
 | State | Meaning |
 |---|---|
-| found | A value of the expected shape (phone number, postcode, register number, ...) was seen on the same line as the item's label or the next line. A few shapes (a German street with house number next to a postcode) also count without a label, with medium CONF. |
+| found | A value of the expected shape (phone number, postcode, register number, ...) was seen on the same line as the item's label or the next line (the next line only when the label is not inside a sentence that goes on after it). A few shapes (a German street with house number next to a postcode) also count without a label, with medium CONF. |
 | label only | The label was seen, but no value of the expected shape on that line or the next. |
 | mentioned | For items that have no fixed shape (returns policy, payment method, ...): a heading or keyword was seen, but the text does not show whether the details are complete. For withdrawal, returns and cancellation, set phrases ("right of withdrawal", "Widerrufsrecht", ...) and common wordings ("you can cancel within 14 days", "returns accepted within 30 days") count, in a sentence that is not about the past and not about something else such as cookie consent; a period such as "14 days" in that sentence is shown with `--full`. |
 | omitted with statement | Japan only: the address or phone number is not shown, and a disclosure-on-request statement was found near this item (within about 200 characters after its label, with the words for request, disclosure and "without delay"). The meaning of the sentence is not read, so CONF is medium. |
@@ -228,6 +228,10 @@ It does not:
   `javascript:`) are refused. The HTTP client has no ftp, file or data handlers.
 - One GET per page, User-Agent `sellernotice/0.3`. Each network step waits at most 15 seconds, each page at
   most 30 seconds in total, and at most 5 MB of a page is read.
+- Only public addresses are read. If a host name resolves to a loopback, private, link-local or other non-public
+  address (`127.0.0.1`, `10.x`, `192.168.x`, `169.254.x`, `::1`, ...), nothing is fetched and the run stops with
+  exit code 2. This is checked for every connection, redirects included, and the connection goes only to the
+  addresses that were checked. Through a proxy, the host name is checked before the proxy is asked.
 - Addresses with a user name or password (`http://user:pw@host/`) are not read. Messages show addresses
   without user names, passwords or query strings.
 - Redirects are followed only on the same host name and port as the address you gave (an upgrade from http
@@ -253,7 +257,8 @@ It does not:
 
 Rules live in `sellernotice/rules/<code>.toml`, one file per country or region. Each item has `id`, `label`,
 `basis`, `source_url`, `source_status`, `applies`, `confidence`, and a `detect` table with `keywords` and an
-optional `pattern`. Withdrawal, returns and cancellation items name the languages they read with
+optional `pattern`. An optional `not_in_sentence` list of patterns drops a keyword whose sentence is about
+something else (for example a data protection authority for the supervisory authority item). Withdrawal, returns and cancellation items name the languages they read with
 `phrase_languages`; the wording for each language is in `sellernotice/rules/_phrases.toml`, so a fix there
 reaches every country that reads that language. If an item is wrong, out of date, or missing, please edit the TOML and send a pull request
 with the source you checked (a link to the official text if possible) and the date.
